@@ -35,6 +35,8 @@ input, textarea { width: 100%; padding: 12px; border-radius: 10px; border: 1px s
 @keyframes slideIn { from { opacity: 0; transform: translateX(-30px) scale(0.95); } to { opacity: 1; transform: translateX(0) scale(1); } }
 .leader-row.first { border: 2px solid #facc15; background: linear-gradient(90deg, #1a1a05, #2a2200); animation: slideIn 0.5s ease forwards, glowGold 1.5s ease-in-out infinite 0.5s; }
 @keyframes glowGold { 0%,100% { box-shadow: 0 0 5px #facc15; transform: scale(1); } 50% { box-shadow: 0 0 20px #facc15; transform: scale(1.02); } }
+.leader-row.new-entry { border: 2px solid #22c55e; background: #052e16; animation: popNew 0.6s ease forwards; }
+@keyframes popNew { 0% { opacity: 0; transform: scale(0.8); } 50% { transform: scale(1.08); } 100% { opacity: 1; transform: scale(1); } }
 .leader-crown { font-size: 18px; animation: bounceCrown 1s ease-in-out infinite; display: inline-block; }
 @keyframes bounceCrown { 0%,100% { transform: translateY(0) rotate(-5deg); } 50% { transform: translateY(-4px) rotate(5deg); } }
 .badge { display: inline-block; background: #facc15; color: #052e16; font-size: 12px; font-weight: bold; padding: 4px 10px; border-radius: 20px; margin-left: 5px; }
@@ -61,12 +63,11 @@ input, textarea { width: 100%; padding: 12px; border-radius: 10px; border: 1px s
 <div class="typing" id="typing"></div>
 <p>BSIT 1-D • Pasig Catholic College</p>
 <div class="stats">
-<div class="stat"><b>4+</b>Projects</div>
-<div class="stat"><b>2</b>Games Made</div>
+<div class="stat"><b>3+</b>Projects</div>
+<div class="stat"><b>1</b>Game Made</div>
 <div class="stat"><b>100%</b>Passion</div>
 </div>
 <a class="btn" href="#game">Play My Game 🎮</a>
-<a class="btn" href="fishing.html" style="background:#38bdf8;">🎣 Play Fishing Tycoon</a>
 <button class="btn" onclick="downloadResume()" style="background:#facc15;">📄 Download Resume</button>
 </div>
 <div class="box" id="about">
@@ -87,7 +88,6 @@ input, textarea { width: 100%; padding: 12px; border-radius: 10px; border: 1px s
 <div class="timeline-item"><b>2026 - Started BSIT at Pasig Catholic College</b><br><span>Started my journey in IT. Learned what programming really is.</span></div>
 <div class="timeline-item"><b>2026 - Built My First Website</b><br><span>Made my first portfolio with HTML & CSS. It actually worked!</span></div>
 <div class="timeline-item"><b>2026 - Built Catch Calvhin Game</b><br><span>Made a playable game with sound, levels, and online leaderboard using Firebase.</span></div>
-<div class="timeline-item"><b>2026 - Built Fishing Tycoon</b><br><span>Fish, sell, upgrade rod, catch SECRET fish! With Fish Index + Richest Leaderboard.</span></div>
 <div class="timeline-item"><b>2026 - Learning Robotics & Arduino</b><br><span>Exploring sensors, motors, and how to make robots move.</span></div>
 <div class="timeline-item"><b>Future - Become a Full Developer</b><br><span>Goal: Web Developer + Game Developer + Robotics Engineer.</span></div>
 </div>
@@ -112,8 +112,7 @@ input, textarea { width: 100%; padding: 12px; border-radius: 10px; border: 1px s
 <h2>💻 My Projects</h2>
 <div class="card"><b>Project 1: Personal Portfolio Website</b> <span class="badge">LIVE</span><br>My first responsive website with Nav Bar, Game, and Online Leaderboard.</div>
 <div class="card"><b>Project 2: Catch Calvhin Game</b> <span class="badge">PLAYABLE</span><br>A mini game where you tap my photo as fast as you can! With sound + levels + live leaderboard using Firebase.</div>
-<div class="card"><b>Project 3: 🎣 Fishing Tycoon</b> <span class="badge">NEW</span><br>Fish, sell, upgrade rod, catch SECRET fish! 12 fish to collect, Fish Index, Richest Leaderboard.<br><a href="fishing.html" class="btn" style="background:#38bdf8;">🎣 Play Fishing Tycoon</a></div>
-<div class="card"><b>Project 4: Robotics / Arduino Project</b> <span class="badge">COMING SOON</span><br>A simple robotics project using sensors and Arduino.</div>
+<div class="card"><b>Project 3: Robotics / Arduino Project</b> <span class="badge">COMING SOON</span><br>A simple robotics project using sensors and Arduino.</div>
 </div>
 <div class="box" id="game">
 <h2>🎮 My Game: Catch Calvhin! - LEVEL SYSTEM</h2>
@@ -175,4 +174,7 @@ function movePlayer() { let area = document.getElementById('gameArea'); let p = 
 function endGame() { playing = false; clearInterval(gameTimer); clearInterval(moveTimer); document.getElementById('player').style.display = 'none'; document.getElementById('gameMsg').style.display = 'block'; let name = document.getElementById('playerName').value.trim() || 'Player'; document.getElementById('gameMsg').textContent = 'Time Up! ' + name + ' reached Level ' + level + ' with ' + score + ' pts! 😂'; if (score > 0 && db) db.ref('leaderboard').push({ name: name, score: score, level: level, time: Date.now() }); }
 function resetGame() { playing = false; clearInterval(gameTimer); clearInterval(moveTimer); score = 0; timeLeft = 20; level = 1; document.getElementById('score').textContent = score; document.getElementById('time').textContent = timeLeft; document.getElementById('level').textContent = level; document.getElementById('player').style.display = 'none'; document.getElementById('player').style.width = '65px'; document.getElementById('player').style.height = '65px'; document.getElementById('gameMsg').style.display = 'block'; document.getElementById('gameMsg').textContent = 'Press START to play!'; }
 document.getElementById('player').addEventListener('click', function() { if (!playing) return; score++; playPop(); document.getElementById('score').textContent = score; updateLevel(); movePlayer(); });
-if (db) { db.ref('leaderboard').orderByChild('score').limitToLast(10).on('value', function(snapshot) { let box = document.getElementById('leaderboard'); let data = snapshot.val(); if (!data) { box.innerHTML = '<p style="color:#94a3b8;">No scores yet. Be the first!</p>'; return; } let arr = Object.values(data).sort((a,b) => b.score - a.score); let medals = ['🥇','🥈','🥉','4️⃣','5️⃣','6️⃣','7️⃣','8️⃣','9️⃣','🔟']; let html = ''; arr.forEach(function(p, i) { let cls = i === 0 ? 'leader-row first' : 'leader-row'; let crown = i === 0 ? '<span class="leader-crown">👑</span> ' : ''; let delay = (i * 0.1) + 's'; html += '<div class="' + cls + '" style="animation-delay:' + delay + '"><span><b>' + crown + medals[i] + ' ' + p.name + '</b></span><span><b>' + p.score + ' pts • Lv' + (p.level||1) + '</b></span></div>'; }); box.innerH
+if (db) { db.ref('leaderboard').orderByChild('score').limitToLast(10).on('value', function(snapshot) { let box = document.getElementById('leaderboard'); let data = snapshot.val(); if (!data) { box.innerHTML = '<p style="color:#94a3b8;">No scores yet. Be the first!</p>'; return; } let arr = Object.values(data).sort((a,b) => b.score - a.score); let medals = ['🥇','🥈','🥉','4️⃣','5️⃣','6️⃣','7️⃣','8️⃣','9️⃣','🔟']; let html = ''; arr.forEach(function(p, i) { let cls = i === 0 ? 'leader-row first' : 'leader-row'; let crown = i === 0 ? '<span class="leader-crown">👑</span> ' : ''; let delay = (i * 0.1) + 's'; html += '<div class="' + cls + '" style="animation-delay:' + delay + '"><span><b>' + crown + medals[i] + ' ' + p.name + '</b></span><span><b>' + p.score + ' pts • Lv' + (p.level||1) + '</b></span></div>'; }); box.innerHTML = html; document.getElementById('leaderStatus').textContent = '🟢 Live - Everyone sees the same leaderboard!'; }); }
+</script>
+</body>
+                  </html>
