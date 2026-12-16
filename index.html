@@ -3,97 +3,182 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Calvhin Jhack C. Avendaño | Portfolio + Fishing Tycoon</title>
+<title>Calvhin Jhack C. Avendaño | Portfolio</title>
 <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
 <style>
-html { scroll-behavior: smooth; }
-body { margin: 0; font-family: Arial, sans-serif; background: #0a0f0d; color: #e2e8f0; padding-top: 55px; }
-nav { position: fixed; top: 0; left: 0; width: 100%; background: rgba(10,15,13,0.95); border-bottom: 2px solid #22c55e; display: flex; justify-content: center; gap: 3px; padding: 12px 3px; z-index: 100; flex-wrap: wrap; }
-nav a { color: white; text-decoration: none; font-weight: bold; font-size: 12px; padding: 8px 10px; border-radius: 20px; }
-nav a:hover { background: #22c55e; color: #052e16; }
-.header { background: linear-gradient(135deg, #052e16, #14532d, #22c55e); color: white; text-align: center; padding: 40px 20px; border-bottom: 3px solid #22c55e; }
-.profile-pic { width: 135px; height: 135px; object-fit: cover; object-position: top; border-radius: 50%; border: 4px solid #22c55e; display: block; margin: 0 auto; background: #0a0f0d; box-shadow: 0 0 25px #22c55e; animation: float 3s ease-in-out infinite; font-size:80px; line-height:135px; }
-@keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
-.typing { color: #facc15; font-weight: bold; font-size: 17px; min-height: 24px; }
-.stats { display: flex; justify-content: center; gap: 10px; margin-top: 18px; flex-wrap: wrap; }
-.stat { background: rgba(0,0,0,0.35); padding: 12px 16px; border-radius: 12px; text-align: center; min-width: 80px; }
-.stat b { font-size: 20px; display: block; color: #facc15; }
-.box { background: #111a17; margin: 15px; padding: 20px; border-radius: 12px; border: 1px solid #1e293b; scroll-margin-top: 70px; }
-h2 { color: #22c55e; margin-top: 0; }
-.skill { display: inline-block; background: #14532d; color: #bbf7d0; padding: 8px 14px; border-radius: 20px; margin: 5px; font-weight: bold; }
-.bar-bg { background: #1e293b; border-radius: 10px; height: 10px; margin: 6px 0 14px; overflow: hidden; }
-.bar-fill { height: 100%; background: linear-gradient(90deg, #22c55e, #facc15); border-radius: 10px; }
-.card { background: #0f1a15; border: 1px solid #22c55e; padding: 15px; border-radius: 10px; margin-bottom: 12px; }
-.btn { display: inline-block; background: #22c55e; color: #052e16; padding: 10px 20px; border-radius: 20px; font-weight: bold; margin-top: 10px; text-decoration: none; border: none; cursor: pointer; }
-.game-area { background: #052e16; border: 2px solid #22c55e; border-radius: 12px; height: 250px; position: relative; overflow: hidden; margin-top: 15px; }
-#player { width: 65px; height: 65px; object-fit: cover; object-position: top; border-radius: 50%; border: 3px solid #facc15; position: absolute; display: none; cursor: pointer; background:#facc15; font-size:40px; line-height:65px; text-align:center; }
-.game-stats { display: flex; justify-content: space-between; margin-top: 10px; font-weight: bold; flex-wrap: wrap; gap: 5px; }
-input, textarea { width: 100%; padding: 12px; border-radius: 10px; border: 1px solid #22c55e; background: #0a0f0d; color: white; font-size: 15px; box-sizing: border-box; margin-top: 10px; font-family: Arial; }
-.leader-row { display: flex; justify-content: space-between; background: #0f1a15; border: 1px solid #1e293b; padding: 10px 14px; border-radius: 10px; margin-bottom: 8px; }
-.leader-row.first { border: 2px solid #facc15; background: #1a1a05; }
-.badge { display: inline-block; background: #facc15; color: #052e16; font-size: 12px; font-weight: bold; padding: 4px 10px; border-radius: 20px; margin-left: 5px; }
-.timeline { border-left: 3px solid #22c55e; margin-left: 10px; padding-left: 18px; }
-.timeline-item { margin-bottom: 20px; position: relative; }
-.timeline-item::before { content: "●"; color: #facc15; position: absolute; left: -27px; top: 0; font-size: 18px; }
-.lake { background: linear-gradient(180deg,#0ea5e9,#075985); border: 3px solid #38bdf8; border-radius: 20px; height: 220px; position: relative; overflow: hidden; margin: 15px auto; max-width: 520px; }
-#fishInLake { font-size: 70px; position: absolute; left: 50%; top: 60px; transform: translateX(-50%); display: none; cursor: pointer; }
+html { scroll-behavior:smooth; }
+body { margin:0; font-family:Arial; background:#0a0f0d; color:#e2e8f0; padding-top:55px; }
+nav { position:fixed; top:0; left:0; width:100%; background:rgba(10,15,13,0.95); border-bottom:2px solid #22c55e; display:flex; justify-content:center; gap:3px; padding:12px 3px; z-index:100; flex-wrap:wrap; }
+nav a { color:white; text-decoration:none; font-weight:bold; font-size:12px; padding:8px 10px; border-radius:20px; }
+nav a:hover { background:#22c55e; color:#052e16; }
+.header { background:linear-gradient(135deg,#052e16,#14532d,#22c55e); color:white; text-align:center; padding:40px 20px; border-bottom:3px solid #22c55e; }
+.profile-pic { width:135px; height:135px; border-radius:50%; border:4px solid #22c55e; display:block; margin:0 auto; background:#0a0f0d; box-shadow:0 0 25px #22c55e; font-size:80px; line-height:135px; text-align:center; }
+.typing { color:#facc15; font-weight:bold; font-size:17px; min-height:24px; }
+.stats { display:flex; justify-content:center; gap:10px; margin-top:18px; flex-wrap:wrap; }
+.stat { background:rgba(0,0,0,0.35); padding:12px 16px; border-radius:12px; text-align:center; min-width:80px; }
+.stat b { font-size:20px; display:block; color:#facc15; }
+.box { background:#111a17; margin:15px; padding:20px; border-radius:12px; border:1px solid #1e293b; scroll-margin-top:70px; }
+h2 { color:#22c55e; margin-top:0; }
+.skill { display:inline-block; background:#14532d; color:#bbf7d0; padding:8px 14px; border-radius:20px; margin:5px; font-weight:bold; }
+.bar-bg { background:#1e293b; border-radius:10px; height:10px; margin:6px 0 14px; overflow:hidden; }
+.bar-fill { height:100%; background:linear-gradient(90deg,#22c55e,#facc15); border-radius:10px; }
+.card { background:#0f1a15; border:1px solid #22c55e; padding:15px; border-radius:10px; margin-bottom:12px; }
+.btn { display:inline-block; background:#22c55e; color:#052e16; padding:10px 20px; border-radius:20px; font-weight:bold; margin-top:10px; text-decoration:none; border:none; cursor:pointer; }
+.game-area { background:#052e16; border:2px solid #22c55e; border-radius:12px; height:250px; position:relative; overflow:hidden; margin-top:15px; }
+#player { width:65px; height:65px; background:#facc15; border-radius:50%; border:3px solid white; position:absolute; display:none; cursor:pointer; font-size:40px; line-height:65px; text-align:center; }
+.game-stats { display:flex; justify-content:space-between; margin-top:10px; font-weight:bold; flex-wrap:wrap; gap:5px; }
+input, textarea { width:100%; padding:12px; border-radius:10px; border:1px solid #22c55e; background:#0a0f0d; color:white; font-size:15px; box-sizing:border-box; margin-top:10px; font-family:Arial; }
+.leader-row { display:flex; justify-content:space-between; background:#0f1a15; border:1px solid #1e293b; padding:10px 14px; border-radius:10px; margin-bottom:8px; animation:slideIn 0.5s ease forwards; }
+@keyframes slideIn { from { opacity:0; transform:translateX(-30px); } to { opacity:1; transform:translateX(0); } }
+.leader-row.first { border:2px solid #facc15; background:#1a1a05; box-shadow:0 0 15px #facc15; }
+.badge { display:inline-block; background:#facc15; color:#052e16; font-size:12px; font-weight:bold; padding:4px 10px; border-radius:20px; margin-left:5px; }
+.timeline { border-left:3px solid #22c55e; margin-left:10px; padding-left:18px; }
+.timeline-item { margin-bottom:20px; position:relative; }
+.timeline-item::before { content:"●"; color:#facc15; position:absolute; left:-27px; top:0; font-size:18px; }
+.lake { background:linear-gradient(180deg,#0ea5e9,#075985); border:3px solid #38bdf8; border-radius:20px; height:220px; position:relative; overflow:hidden; margin:15px auto; max-width:520px; }
+#fishInLake { font-size:70px; position:absolute; left:50%; top:60px; transform:translateX(-50%); display:none; cursor:pointer; }
 .rarity-common { color:#94a3b8; } .rarity-uncommon { color:#22c55e; } .rarity-epic { color:#a78bfa; } .rarity-legendary { color:#facc15; } .rarity-mythical { color:#f472b6; } .rarity-secret { color:#ff0000; }
 .fish-item { display:flex; justify-content:space-between; background:#0f1a15; padding:8px 12px; border-radius:10px; margin-bottom:6px; }
 .index-grid { display:flex; flex-wrap:wrap; gap:8px; justify-content:center; }
-.index-card { background:#111a17; border:1px solid #334155; padding:10px; border-radius:12px; width:90px; font-size:12px; }
+.index-card { background:#111a17; border:1px solid #334155; padding:10px; border-radius:12px; width:90px; font-size:12px; text-align:center; }
 .index-card.caught { border:2px solid #22c55e; background:#052e16; }
 </style>
 </head>
 <body>
-<audio id="siteMusic" loop preload="auto">
+<audio id="siteMusic" loop>
   <source src="music.mp3" type="audio/mpeg">
   <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
 </audio>
 <button id="musicFloat" onclick="toggleSiteMusic()" style="position:fixed; bottom:20px; right:20px; z-index:999; background:#22c55e; color:#052e16; border:none; padding:14px 18px; border-radius:50px; font-weight:bold; font-size:15px; box-shadow:0 0 20px #22c55e; cursor:pointer;">🎵 Music: OFF</button>
-<nav><a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#game">Catch Game</a><a href="#fishing">🎣 Fishing</a><a href="#contact">Contact</a></nav>
+
+<nav><a href="#about">About</a><a href="#education">Education</a><a href="#journey">Journey</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#game">Catch Game</a><a href="#fishing">🎣 Fishing</a><a href="#contact">Contact</a></nav>
+
 <div class="header">
 <div class="profile-pic" id="profileDiv">😎<img src="profile.png" style="width:100%; height:100%; object-fit:cover; border-radius:50%; display:none;" onload="this.style.display='block'; document.getElementById('profileDiv').firstChild.textContent='';" onerror="this.remove();"></div>
 <h1>Calvhin Jhack C. Avendaño</h1>
 <div class="typing" id="typing"></div>
 <p>BSIT 1-D • Pasig Catholic College</p>
 <div class="stats"><div class="stat"><b>4+</b>Projects</div><div class="stat"><b>2</b>Games Made</div><div class="stat"><b>100%</b>Passion</div></div>
-<a class="btn" href="#game">Play Catch Game 🎮</a>
+<a class="btn" href="#game">Play My Game 🎮</a>
 <a class="btn" href="#fishing" style="background:#38bdf8;">🎣 Play Fishing Tycoon</a>
 <button class="btn" onclick="downloadResume()" style="background:#facc15;">📄 Download Resume</button>
 </div>
-<div class="box" id="about"><h2>About Me <span class="badge">OPEN TO LEARN</span></h2><p>Hi! I'm Calvhin, a BSIT 1-D student at Pasig Catholic College. I started with zero knowledge, now I'm building websites, making games, and exploring robotics.</p><p><b>My Goal:</b> To become a Web Developer, Game Developer, and build Robotics projects that help people.</p><button class="btn" onclick="downloadResume()">📄 Download My Resume</button><p id="resumeStatus" style="font-size:12px; color:#94a3b8;"></p></div>
-<div class="box" id="skills"><h2>⚡ My Skills</h2><b>HTML</b><div class="bar-bg"><div class="bar-fill" style="width:85%"></div></div><b>CSS</b><div class="bar-bg"><div class="bar-fill" style="width:75%"></div></div><b>JavaScript</b><div class="bar-bg"><div class="bar-fill" style="width:60%"></div></div><b>Firebase / Python / Arduino</b><div class="bar-bg"><div class="bar-fill" style="width:50%"></div></div><div style="margin-top:10px;"><span class="skill">HTML</span><span class="skill">CSS</span><span class="skill">JavaScript</span><span class="skill">Firebase</span><span class="skill">Arduino</span><span class="skill">Game Logic</span></div></div>
-<div class="box" id="projects"><h2>💻 My Projects</h2><div class="card"><b>Project 1: Portfolio</b> <span class="badge">LIVE</span><br>My first responsive website with Games and Leaderboard.</div><div class="card"><b>Project 2: Catch Calvhin</b> <span class="badge">PLAYABLE</span><br>Tap my face as fast as you can!</div><div class="card"><b>Project 3: 🎣 Fishing Tycoon</b> <span class="badge">NEW</span><br>Fish, sell, upgrade rod, catch SECRET fish!<br><a href="#fishing" class="btn" style="background:#38bdf8;">🎣 Play Now Below!</a></div></div>
-<div class="box" id="game"><h2>🎮 Catch Calvhin! - LEVEL SYSTEM</h2><p>Tap <b>my face</b> as fast as you can! <b>Level 1:</b> Slow • <b>Level 2 (5 pts):</b> Faster • <b>Level 3 (10 pts):</b> Super Fast!</p><input type="text" id="playerName" placeholder="Enter your name (ex: Calvhin)"><div class="game-stats"><span>Score: <span id="score">0</span></span><span>Level: <span id="level">1</span></span><span>Time: <span id="time">20</span>s</span></div><div class="game-area" id="gameArea"><div id="player" onclick="tapPlayer()">😎</div><p id="gameMsg" style="text-align:center; padding-top:100px; color:#bbf7d0;">Press START to play!</p></div><button class="btn" onclick="startGame()">▶ START GAME</button><button class="btn" onclick="resetGame()" style="background:#1e293b; color:white;">Reset</button><p id="gameStatus" style="font-size:12px; color:#94a3b8;"></p><h2 style="margin-top:25px;">🏆 Catch Leaderboard - Top 10</h2><p id="leaderStatus" style="color:#94a3b8; font-size:13px;">Connecting...</p><div id="leaderboard"><p style="color:#94a3b8;">Loading...</p></div></div>
-<div class="box" id="fishing" style="border:2px solid #38bdf8;"><h2 style="color:#38bdf8;">🎣 Fishing Tycoon - Catch SECRET Fish!</h2><p>Fish, Sell, Upgrade Rod, Catch SECRET! Common → Uncommon → Epic → Legendary → Mythical → SECRET 👻</p><div class="game-stats"><span>💰 Money: <b id="money" style="color:#facc15;">$50</b></span><span>🎣 Rod: <b id="rodName">Wooden</b></span><span>🐟 Caught: <b id="caughtCount">0</b></span><span>🏆 Best: <b id="bestFish">-</b></span></div><p id="saveTag" style="color:#22c55e; font-size:12px;">💾 Auto-Save ON</p><p id="msg" style="color:#facc15; font-weight:bold; min-height:22px;">Tap CAST to fish!</p><div class="lake"><div style="font-size:20px; padding-top:15px;">🌊 LAKE CALVHIN 🌊</div><div id="fishInLake" onclick="catchFish()">🐟</div><div id="lakeMsg" style="padding-top:110px; color:#e0f2fe;">Press CAST!</div><div style="position:absolute; bottom:0; width:100%; font-size:30px;">🌊🌊🌊🌊🌊🌊🌊</div></div><button class="btn" style="background:#38bdf8;" onclick="castLine()">🎣 CAST LINE</button><button class="btn" style="background:#22c55e;" onclick="sellAll()">💰 SELL ALL FISH</button><br><button class="btn" style="background:#f472b6; color:white;" onclick="buyBait()">🍀 Lucky Bait - $50 (<span id="baitLeft">0</span> left)</button><button class="btn" style="background:#facc15;" onclick="upgradeRod()">⬆️ UPGRADE ROD - <span id="upgradeCost">$100</span></button><div style="background:#0f1a15; padding:15px; border-radius:12px; margin-top:15px; text-align:left;"><h3>🎒 Your Bucket <span id="bagCount">(0)</span></h3><div id="bag">No fish yet. Go fishing!</div></div><div style="background:#0f1a15; padding:15px; border-radius:12px; margin-top:10px;"><h3>📖 Fish Index - <span id="indexCount">0 / 12</span></h3><div class="index-grid" id="fishIndex"></div></div><input type="text" id="fishPlayerName" placeholder="Your Fisherman Name" style="margin-top:15px;"><button class="btn" onclick="saveFishScore()">💾 Save My Money to Leaderboard</button><button class="btn" style="background:#1e293b; color:white;" onclick="resetFishGame()">🔄 Restart Fishing</button><h2 style="color:#38bdf8; margin-top:25px;">🏆 Richest Fishermen</h2><p id="fishLeaderStatus" style="color:#94a3b8; font-size:13px;">Connecting...</p><div id="fishLeaderboard"></div></div>
-<div class="box" id="contact"><h2>📩 Contact Me</h2><p>Want to work together? Send me a message!</p><input type="text" id="contactName" placeholder="Your Name"><input type="text" id="contactEmail" placeholder="Your Email"><textarea id="contactMsg" rows="4" placeholder="Your Message..."></textarea><button class="btn" onclick="sendMessage()">Send Message 📩</button><p id="contactStatus" style="color:#22c55e; font-weight:bold;"></p><hr style="border-color:#1e293b; margin:20px 0;"><p>Instagram: @cj24008<br>Facebook: Calvhin Jhack Avendaño<br>School: Pasig Catholic College</p><a href="mailto:calvhinjhackavendano@gmail.com" style="display:inline-block; background:#22c55e; color:#052e16; padding:12px 20px; border-radius:20px; font-weight:bold; text-decoration:none;">calvhinjhackavendano@gmail.com</a></div>
-<p style="text-align:center; color:#64748b; padding-bottom:30px;">© 2026 Calvhin Jhack C. Avendaño • BSIT 1-D • Pasig Catholic College</p>
+
+<div class="box" id="about">
+<h2>About Me <span class="badge">OPEN TO LEARN</span></h2>
+<p>Hi! I'm Calvhin, a BSIT 1-D student at Pasig Catholic College. I started with zero knowledge, now I'm building websites, making games, and exploring robotics.</p>
+<p>I'm not an expert yet — but I learn fast, I build every day, and I love turning ideas into real projects you can actually play and use.</p>
+<p><b>My Goal:</b> To become a Web Developer, Game Developer, and build Robotics projects that help people.</p>
+<button class="btn" onclick="downloadResume()">📄 Download My Resume</button>
+<p id="resumeStatus" style="font-size:12px; color:#94a3b8;"></p>
+</div>
+
+<div class="box" id="education">
+<h2>🎓 Education</h2>
+<p><b>Bachelor of Science in Information Technology</b><br>BSIT 1-D • 1st Year College<br>Pasig Catholic College - Pasig City<br><i>2026 - Present</i></p>
+<p>📚 Currently learning: HTML, CSS, JavaScript, Basic Python, Arduino, Firebase</p>
+</div>
+
+<div class="box" id="journey">
+<h2>🚀 My Journey</h2>
+<div class="timeline">
+<div class="timeline-item"><b>2026 - Started BSIT at Pasig Catholic College</b><br><span>Started my journey in IT. Learned what programming really is.</span></div>
+<div class="timeline-item"><b>2026 - Built My First Website</b><br><span>Made my first portfolio with HTML & CSS. It actually worked!</span></div>
+<div class="timeline-item"><b>2026 - Built Catch Calvhin Game</b><br><span>Made a playable game with sound, levels, and online leaderboard.</span></div>
+<div class="timeline-item"><b>2026 - Built Fishing Tycoon</b><br><span>Fish, sell, upgrade rod, catch SECRET fish! With Fish Index + Richest Leaderboard.</span></div>
+<div class="timeline-item"><b>2026 - Learning Robotics & Arduino</b><br><span>Exploring sensors, motors, and how to make robots move.</span></div>
+<div class="timeline-item"><b>Future - Become a Full Developer</b><br><span>Goal: Web Developer + Game Developer + Robotics Engineer.</span></div>
+</div>
+</div>
+
+<div class="box">
+<h2>What I Do</h2>
+<div class="card"><b>🌐 Web Developer</b><br>Building clean, responsive websites using HTML, CSS, and JavaScript. Like this portfolio!</div>
+<div class="card"><b>🎮 Game Developer</b><br>Learning game logic, scoring, levels, leaderboards, and making fun games you can play on your phone.</div>
+<div class="card"><b>🤖 Robotics</b><br>Interested in Arduino, sensors, and making robots move and solve problems.</div>
+</div>
+
+<div class="box" id="skills">
+<h2>⚡ My Skills</h2>
+<b>HTML</b><div class="bar-bg"><div class="bar-fill" style="width:85%"></div></div>
+<b>CSS</b><div class="bar-bg"><div class="bar-fill" style="width:75%"></div></div>
+<b>JavaScript</b><div class="bar-bg"><div class="bar-fill" style="width:60%"></div></div>
+<b>Firebase / Python / Arduino</b><div class="bar-bg"><div class="bar-fill" style="width:50%"></div></div>
+<div style="margin-top:10px;"><span class="skill">HTML</span><span class="skill">CSS</span><span class="skill">JavaScript</span><span class="skill">Firebase</span><span class="skill">Arduino</span><span class="skill">Canva</span><span class="skill">Game Logic</span></div>
+</div>
+
+<div class="box" id="projects">
+<h2>💻 My Projects</h2>
+<div class="card"><b>Project 1: Personal Portfolio Website</b> <span class="badge">LIVE</span><br>My first responsive website with Nav Bar, Games, and Online Leaderboard.</div>
+<div class="card"><b>Project 2: Catch Calvhin Game</b> <span class="badge">PLAYABLE</span><br>A mini game where you tap my photo as fast as you can! With levels + online leaderboard.</div>
+<div class="card"><b>Project 3: 🎣 Fishing Tycoon</b> <span class="badge">NEW</span><br>Fish, sell, upgrade rod, catch SECRET fish! 12 fish, Fish Index, Richest Leaderboard.<br><a href="#fishing" class="btn" style="background:#38bdf8;">🎣 Play Fishing Tycoon</a></div>
+<div class="card"><b>Project 4: Robotics / Arduino Project</b> <span class="badge">COMING SOON</span><br>A simple robotics project using sensors and Arduino.</div>
+</div>
+
+<div class="box" id="game">
+<h2>🎮 My Game: Catch Calvhin! - LEVEL SYSTEM</h2>
+<p>Tap <b>my face</b> as fast as you can! <b>Level 1:</b> Slow & Big • <b>Level 2 (5 pts):</b> Faster • <b>Level 3 (10 pts):</b> Super Fast & Small!</p>
+<input type="text" id="playerName" placeholder="Enter your name (ex: Calvhin)">
+<div class="game-stats"><span>Score: <span id="score">0</span></span><span>Level: <span id="level">1</span></span><span>Time: <span id="time">20</span>s</span></div>
+<div class="game-area" id="gameArea"><div id="player" onclick="tapPlayer()">😎</div><p id="gameMsg" style="text-align:center; padding-top:100px; color:#bbf7d0;">Press START to play!</p></div>
+<button class="btn" onclick="startGame()">▶ START GAME</button>
+<button class="btn" onclick="resetGame()" style="background:#1e293b; color:white;">Reset</button>
+<p id="gameStatus" style="font-size:12px; color:#94a3b8;"></p>
+<h2 style="margin-top:25px;">🏆 ONLINE Leaderboard - Top 10 - Everyone Sees Same!</h2>
+<p id="leaderStatus" style="color:#94a3b8; font-size:13px;">Connecting to Online...</p>
+<div id="leaderboard"><p style="color:#94a3b8;">Loading online leaderboard...</p></div>
+</div>
+
+<div class="box" id="fishing" style="border:2px solid #38bdf8;">
+<h2 style="color:#38bdf8;">🎣 Fishing Tycoon - Catch SECRET Fish!</h2>
+<p>Fish, Sell, Upgrade Rod, Catch SECRET! Common → Uncommon → Epic → Legendary → Mythical → SECRET 👻</p>
+<div class="game-stats"><span>💰 Money: <b id="money" style="color:#facc15;">$50</b></span><span>🎣 Rod: <b id="rodName">Wooden</b></span><span>🐟 Caught: <b id="caughtCount">0</b></span><span>🏆 Best: <b id="bestFish">-</b></span></div>
+<p id="saveTag" style="color:#22c55e; font-size:12px;">💾 Auto-Save ON - Progress saved!</p>
+<p id="msg" style="color:#facc15; font-weight:bold; min-height:22px;">Tap CAST to fish!</p>
+<div class="lake"><div style="font-size:20px; padding-top:15px;">🌊 LAKE CALVHIN 🌊</div><div id="fishInLake" onclick="catchFish()">🐟</div><div id="lakeMsg" style="padding-top:110px; color:#e0f2fe;">Press CAST!</div><div style="position:absolute; bottom:0; width:100%; font-size:30px;">🌊🌊🌊🌊🌊🌊🌊</div></div>
+<button class="btn" style="background:#38bdf8;" onclick="castLine()">🎣 CAST LINE</button>
+<button class="btn" style="background:#22c55e;" onclick="sellAll()">💰 SELL ALL FISH</button><br>
+<button class="btn" style="background:#f472b6; color:white;" onclick="buyBait()">🍀 Lucky Bait - $50 (<span id="baitLeft">0</span> left)</button>
+<button class="btn" style="background:#facc15;" onclick="upgradeRod()">⬆️ UPGRADE ROD - <span id="upgradeCost">$100</span></button>
+<div style="background:#0f1a15; padding:15px; border-radius:12px; margin-top:15px; text-align:left;"><h3>🎒 Your Bucket <span id="bagCount">(0)</span></h3><div id="bag">No fish yet. Go fishing!</div></div>
+<div style="background:#0f1a15; padding:15px; border-radius:12px; margin-top:10px;"><h3>📖 Fish Index - <span id="indexCount">0 / 12</span></h3><div class="index-grid" id="fishIndex"></div></div>
+<input type="text" id="fishPlayerName" placeholder="Your Fisherman Name" style="margin-top:15px;">
+<button class="btn" onclick="saveFishScore()">💾 Save My Money to ONLINE Leaderboard</button>
+<button class="btn" style="background:#1e293b; color:white;" onclick="resetFishGame()">🔄 Restart Fishing</button>
+<h2 style="color:#38bdf8; margin-top:25px;">🏆 ONLINE - Richest Fishermen - Everyone Sees Same!</h2>
+<p id="fishLeaderStatus" style="color:#94a3b8; font-size:13px;">Connecting to Online...</p>
+<div id="fishLeaderboard"></div>
+</div>
+
+<div class="box" id="contact">
+<h2>📩 Contact Me</h2>
+<p>Want to work together? Or just want to beat my high score? Send me a message!</p>
+<input type="text" id="contactName" placeholder="Your Name">
+<input type="text" id="contactEmail" placeholder="Your Email">
+<textarea id="contactMsg" rows="4" placeholder="Your Message... ex: Hi Calvhin, nice portfolio!"></textarea>
+<button class="btn" onclick="sendMessage()">Send Message 📩</button>
+<p id="contactStatus" style="color:#22c55e; font-weight:bold;"></p>
+<hr style="border-color:#1e293b; margin:20px 0;">
+<p>Instagram: @cj24008<br>Facebook: Calvhin Jhack Avendaño<br>School: Pasig Catholic College</p>
+<a href="mailto:calvhinjhackavendano@gmail.com" style="display:inline-block; background:#22c55e; color:#052e16; padding:12px 20px; border-radius:20px; font-weight:bold; text-decoration:none;">calvhinjhackavendano@gmail.com</a>
+</div>
+<p style="text-align:center; color:#64748b; padding-bottom:30px;">© 2026 Calvhin Jhack C. Avendaño • BSIT 1-D • Pasig Catholic College<br>Made with ❤️ + HTML, CSS, JavaScript & Firebase</p>
+
 <script>
-const firebaseConfig = { apiKey: "AIzaSyCLx2dK-pUFyfZmvDE3HwNbo35nz1VOjUk", authDomain: "calvhin-leaderboard.firebaseapp.com", databaseURL: "https://calvhin-leaderboard-default-rtdb.firebaseio.com", projectId: "calvhin-leaderboard", storageBucket: "calvhin-leaderboard.firebasestorage.app", messagingSenderId: "281868186438", appId: "1:281868186438:web:381dc8912579bd83606b47", measurementId: "G-0CN4BTBH5J" };
-let db=null; let firebaseError='';
-try{ firebase.initializeApp(firebaseConfig); db=firebase.database(); }catch(e){ firebaseError=e.message; document.getElementById('leaderStatus').textContent='⚠️ Firebase init failed: '+e.message; }
+// --- ALL FUNCTIONS FIRST - So buttons NEVER break even if Firebase fails! ---
 let words=["Web Developer 💻","Game Developer 🎮","Robotics Enthusiast 🤖","BSIT 1-D Student 🎓"];
 let wi=0,ci=0,deleting=false;
-function typeEffect(){ let el=document.getElementById('typing'); let word=words[wi]; if(!deleting){ ci++; el.textContent=word.slice(0,ci)+"|"; if(ci===word.length){ deleting=true; setTimeout(typeEffect,1200); return; } } else { ci--; el.textContent=word.slice(0,ci)+"|"; if(ci===0){ deleting=false; wi=(wi+1)%words.length; } } setTimeout(typeEffect, deleting?40:90); }
+function typeEffect(){ let el=document.getElementById('typing'); if(!el) return; let word=words[wi]; if(!deleting){ ci++; el.textContent=word.slice(0,ci)+"|"; if(ci===word.length){ deleting=true; setTimeout(typeEffect,1200); return; } } else { ci--; el.textContent=word.slice(0,ci)+"|"; if(ci===0){ deleting=false; wi=(wi+1)%words.length; } } setTimeout(typeEffect, deleting?40:90); }
 typeEffect();
-function downloadResume(){
-  let resumeText = "CALVHIN JHACK C. AVENDANO\nBSIT 1-D | Pasig Catholic College\n\nABOUT:\nBSIT student learning Web Development, Game Development, and Robotics.\n\nSKILLS:\nHTML 85%, CSS 75%, JavaScript 60%, Firebase/Python/Arduino 50%\n\nPROJECTS:\n1. Personal Portfolio Website\n2. Catch Calvhin Game\n3. Fishing Tycoon - Fish, Sell, Upgrade Rod, Catch SECRET Fish\n\nCONTACT:\nInstagram: @cj24008\nEmail: calvhinjhackavendano@gmail.com\nSchool: Pasig Catholic College";
-  let blob = new Blob([resumeText], {type:'text/plain'});
-  let url = URL.createObjectURL(blob);
-  let a = document.createElement('a'); a.href=url; a.download='Calvhin-Avendano-Resume.txt'; a.click();
-  document.getElementById('resumeStatus').textContent='✅ Resume downloaded! (Text version - works without resume.pdf file)';
-  setTimeout(()=>{ URL.revokeObjectURL(url); }, 2000);
-}
-function sendMessage(){ let name=document.getElementById('contactName').value.trim(); let email=document.getElementById('contactEmail').value.trim(); let msg=document.getElementById('contactMsg').value.trim(); if(!name||!msg){ document.getElementById('contactStatus').textContent='⚠️ Please fill your name and message!'; return; } if(db) db.ref('messages').push({name:name,email:email,message:msg,time:Date.now()}); document.getElementById('contactStatus').textContent='✅ Message sent! Thank you, '+name+'!'; document.getElementById('contactName').value=''; document.getElementById('contactEmail').value=''; document.getElementById('contactMsg').value=''; }
+function downloadResume(){ let t="CALVHIN JHACK C. AVENDANO\nBSIT 1-D | Pasig Catholic College\n\nABOUT:\nBSIT student learning Web Development, Game Development, and Robotics.\n\nSKILLS:\nHTML 85%, CSS 75%, JavaScript 60%, Firebase/Python/Arduino 50%\n\nPROJECTS:\n1. Portfolio Website\n2. Catch Calvhin Game\n3. Fishing Tycoon\n\nCONTACT:\nInstagram: @cj24008\nEmail: calvhinjhackavendano@gmail.com\nSchool: Pasig Catholic College"; let b=new Blob([t],{type:'text/plain'}); let u=URL.createObjectURL(b); let a=document.createElement('a'); a.href=u; a.download='Calvhin-Avendano-Resume.txt'; a.click(); document.getElementById('resumeStatus').textContent='✅ Resume downloaded!'; setTimeout(()=>URL.revokeObjectURL(u),2000); }
+function sendMessage(){ let name=document.getElementById('contactName').value.trim(); let msg=document.getElementById('contactMsg').value.trim(); if(!name||!msg){ document.getElementById('contactStatus').textContent='⚠️ Please fill your name and message!'; return; } if(window._db){ try{ window._db.ref('messages').push({name:name, message:msg, time:Date.now()}); }catch(e){} } document.getElementById('contactStatus').textContent='✅ Message sent! Thank you, '+name+'!'; document.getElementById('contactName').value=''; document.getElementById('contactEmail').value=''; document.getElementById('contactMsg').value=''; }
 let siteMusicOn=false;
-function toggleSiteMusic(){ let audio=document.getElementById('siteMusic'); siteMusicOn=!siteMusicOn; let btn=document.getElementById('musicFloat'); if(siteMusicOn){ audio.volume=0.5; let p=audio.play(); if(p) p.then(()=>{ btn.textContent='🎵 Music: ON'; btn.style.background='#facc15'; }).catch((err)=>{ btn.textContent='🎵 Music: BLOCKED - Tap Again'; alert('Music blocked! 1. Open in Chrome/Safari NOT Messenger. 2. Turn OFF Silent Mode. 3. Volume UP. Then tap Music again! Error: '+err.message); siteMusicOn=false; btn.textContent='🎵 Music: OFF'; }); } else { audio.pause(); btn.textContent='🎵 Music: OFF'; btn.style.background='#22c55e'; } }
+function toggleSiteMusic(){ let audio=document.getElementById('siteMusic'); siteMusicOn=!siteMusicOn; let btn=document.getElementById('musicFloat'); if(siteMusicOn){ audio.volume=0.5; let p=audio.play(); if(p) p.then(()=>{ btn.textContent='🎵 Music: ON'; btn.style.background='#facc15'; }).catch((e)=>{ alert('Music blocked! Open in Chrome/Safari NOT Messenger. Turn OFF Silent Mode + Volume UP. Then tap again!'); siteMusicOn=false; btn.textContent='🎵 Music: OFF'; }); } else { audio.pause(); btn.textContent='🎵 Music: OFF'; btn.style.background='#22c55e'; } }
+// Catch Game
 let score=0,timeLeft=20,gameTimer=null,moveTimer=null,playing=false,level=1;
-function getLevel(){ if(score>=10) return 3; if(score>=5) return 2; return 1; }
-function updateLevel(){ level=getLevel(); document.getElementById('level').textContent=level; let p=document.getElementById('player'); if(level===1){ p.style.width='65px'; p.style.height='65px'; p.style.lineHeight='65px'; } if(level===2){ p.style.width='55px'; p.style.height='55px'; p.style.lineHeight='55px'; } if(level===3){ p.style.width='40px'; p.style.height='40px'; p.style.lineHeight='40px'; p.style.fontSize='25px'; } clearInterval(moveTimer); let speed=level===1?800:level===2?550:350; if(playing) moveTimer=setInterval(movePlayer,speed); }
-function startGame(){ try{ if(playing) return; playing=true; score=0; timeLeft=20; level=1; document.getElementById('score').textContent=score; document.getElementById('time').textContent=timeLeft; document.getElementById('level').textContent=level; document.getElementById('gameMsg').style.display='none'; document.getElementById('player').style.display='block'; document.getElementById('gameStatus').textContent='Game started! Tap 😎 fast!'; updateLevel(); movePlayer(); moveTimer=setInterval(movePlayer,800); gameTimer=setInterval(function(){ timeLeft--; document.getElementById('time').textContent=timeLeft; if(timeLeft<=0) endGame(); },1000); }catch(e){ document.getElementById('gameStatus').textContent='Game Error: '+e.message; } }
-function movePlayer(){ let area=document.getElementById('gameArea'); let p=document.getElementById('player'); let size=p.clientWidth||65; p.style.left=Math.floor(Math.random()*(area.clientWidth-size-10))+'px'; p.style.top=Math.floor(Math.random()*(area.clientHeight-size-10))+'px'; }
-function tapPlayer(){ if(!playing) return; score++; document.getElementById('score').textContent=score; updateLevel(); movePlayer(); }
-function endGame(){ playing=false; clearInterval(gameTimer); clearInterval(moveTimer); document.getElementById('player').style.display='none'; document.getElementById('gameMsg').style.display='block'; let name=document.getElementById('playerName').value.trim()||'Player'; document.getElementById('gameMsg').textContent='Time Up! '+name+' reached Level '+level+' with '+score+' pts! 😂'; if(score>0&&db){ db.ref('leaderboard').push({name:name,score:score,level:level,time:Date.now()}).then(()=>{ document.getElementById('gameStatus').textContent='✅ Score saved to leaderboard!'; }).catch((e)=>{ document.getElementById('gameStatus').textContent='⚠️ Could not save: '+e.message+' - Check Firebase Rules!'; }); } else if(!db){ document.getElementById('gameStatus').textContent='⚠️ Firebase not connected, score not saved. Game still works!'; } }
-function resetGame(){ playing=false; clearInterval(gameTimer); clearInterval(moveTimer); score=0; timeLeft=20; level=1; document.getElementById('score').textContent=score; document.getElementById('time').textContent=timeLeft; document.getElementById('level').textContent=level; document.getElementById('player').style.display='none'; document.getElementById('player').style.width='65px'; document.getElementById('player').style.height='65px'; document.getElementById('gameMsg').style.display='block'; document.getElementById('gameMsg').textContent='Press START to play!'; }
-if(db){ db.ref('leaderboard').orderByChild('score').limitToLast(10).on('value', function(snap){ let box=document.getElementById('leaderboard'); let data=snap.val(); if(!data){ box.innerHTML='<p style="color:#94a3b8;">No scores yet. Be the first! Play game!</p>'; document.getElementById('leaderStatus').textContent='🟢 Connected! No scores yet.'; return; } let arr=Object.values(data).sort((a,b)=>b.score-a.score); let medals=['🥇','🥈','🥉','4️⃣','5️⃣','6️⃣','7️⃣','8️⃣','9️⃣','🔟']; let html=''; arr.forEach((p,i)=>{ let cls=i===0?'leader-row first':'leader-row'; html+='<div class="'+cls+'"><span><b>'+medals[i]+' '+p.name+'</b></span><span><b>'+p.score+' pts • Lv'+(p.level||1)+'</b></span></div>'; }); box.innerH
+function startGame(){ if(playing) return; playing=true; score=0; timeLeft=20; level=1; document.getElementById('score').textContent=score; document.getElementById('time').textContent=timeLeft; document.getElementById('level').textContent=level; document.getElementById('gameMsg').style.display='none'; document.getElementById('player').style.display='block'; document.getElementById('gameStatus').textContent='Game started! Tap 😎 fast!'; movePlayer(); moveTimer=setInterval(movePlayer,800); gameTimer=setInterval(function(){ timeLeft--; document.getElementById('time').textContent=timeLeft; if(timeLeft<=0) endGame(); },1000); }
+function movePlayer(){ let area=document.getElementById('gameArea'); let p=document.getElementById('player'); p.style.left=Math.floor(Math.random()*(area.clientWidth-60))+'px'; p.style.top=Math.floor(Math.random()*(area.clientHeight-60))+'px'; }
+function tapPlayer(){ if(!playing) return; score++; document.getElementById('score').textContent=score; if(score>=10) level=3; else if(score>=5) level=2; else level=1; document.getElementById('level').textContent=level; let p=document.getElementById('player'); if(level===1){ p.style.width='65px'; p.style.height='65px'; p.style.lineHeight='65px'; } if(level===2){ p.style.width='55px'; p.style.height='55px'; p.style.lineHeight='55px'; } if(level===3){ p.style.width='40px'; p.style.height='40px'; p.style.lineHeight='40px'; p.style.fontSize='25px'; } movePlayer(); }
+function endGame(){ playing=false; clearInterval(gameTimer); clearInterval(moveTimer); document.getElementById('player').style.display='none'; document.getElementById('gameMsg').style.display='block'; document.getElementById('gameMsg').textContent='Time Up! Score: '+score+' pts!'; let name=document.getElementById('playerName').value.trim()||'Player'; if(window._db){ try{ window._db.ref('leaderboard').push({name:name, score:score, level:level, time:Date.now()}); document.getElementById('gameStatus').textContent='✅ Saved to ONLINE leaderboard!'; }catch(e){ saveLocalCatch(name, score); } } else { saveLocalCatch(name, score); } }
+function saveLocalCatch(name, sc){ let scores=JSON.parse(localStorage.getItem('catchScores')||'[]'); scores.push({name:name, score:sc}); scores.sort((a,b)=>b.score-a.score); scores=scores.slice(0,10); localStorage.setItem('cat
