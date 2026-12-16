@@ -7,47 +7,38 @@
 <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
 <style>
-html { scroll-behavior: smooth; }
-body { margin: 0; font-family: Arial, sans-serif; background: #0a0f0d; color: #e2e8f0; padding-top: 55px; }
-nav { position: fixed; top: 0; left: 0; width: 100%; background: rgba(10,15,13,0.95); border-bottom: 2px solid #22c55e; display: flex; justify-content: center; gap: 3px; padding: 12px 3px; z-index: 100; flex-wrap: wrap; }
-nav a { color: white; text-decoration: none; font-weight: bold; font-size: 12px; padding: 8px 10px; border-radius: 20px; }
-nav a:hover { background: #22c55e; color: #052e16; }
-.header { background: linear-gradient(135deg, #052e16, #14532d, #22c55e); color: white; text-align: center; padding: 40px 20px; border-bottom: 3px solid #22c55e; }
-.profile-pic { width: 135px; height: 135px; object-fit: cover; object-position: top; border-radius: 50%; border: 4px solid #22c55e; display: block; margin: 0 auto; background: #0a0f0d; box-shadow: 0 0 25px #22c55e; animation: float 3s ease-in-out infinite; }
-@keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
-.typing { color: #facc15; font-weight: bold; font-size: 17px; min-height: 24px; }
-.stats { display: flex; justify-content: center; gap: 10px; margin-top: 18px; flex-wrap: wrap; }
-.stat { background: rgba(0,0,0,0.35); padding: 12px 16px; border-radius: 12px; text-align: center; min-width: 80px; }
-.stat b { font-size: 20px; display: block; color: #facc15; }
-.box { background: #111a17; margin: 15px; padding: 20px; border-radius: 12px; border: 1px solid #1e293b; scroll-margin-top: 70px; }
-h2 { color: #22c55e; margin-top: 0; }
-.skill { display: inline-block; background: #14532d; color: #bbf7d0; padding: 8px 14px; border-radius: 20px; margin: 5px; font-weight: bold; }
-.bar-bg { background: #1e293b; border-radius: 10px; height: 10px; margin: 6px 0 14px; overflow: hidden; }
-.bar-fill { height: 100%; background: linear-gradient(90deg, #22c55e, #facc15); border-radius: 10px; }
-.card { background: #0f1a15; border: 1px solid #22c55e; padding: 15px; border-radius: 10px; margin-bottom: 12px; transition: 0.2s; }
-.card:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(34,197,94,0.3); }
-.btn { display: inline-block; background: #22c55e; color: #052e16; padding: 10px 20px; border-radius: 20px; font-weight: bold; margin-top: 15px; text-decoration: none; border: none; cursor: pointer; }
-.game-area { background: #052e16; border: 2px solid #22c55e; border-radius: 12px; height: 250px; position: relative; overflow: hidden; margin-top: 15px; }
-#player { width: 65px; height: 65px; object-fit: cover; object-position: top; border-radius: 50%; border: 3px solid #facc15; position: absolute; display: none; cursor: pointer; transition: width 0.3s, height 0.3s; }
-.game-stats { display: flex; justify-content: space-between; margin-top: 10px; font-weight: bold; flex-wrap: wrap; gap: 5px; }
-input, textarea { width: 100%; padding: 12px; border-radius: 10px; border: 1px solid #22c55e; background: #0a0f0d; color: white; font-size: 15px; box-sizing: border-box; margin-top: 10px; font-family: Arial; }
-.leader-row { display: flex; justify-content: space-between; align-items: center; background: #0f1a15; border: 1px solid #1e293b; padding: 10px 14px; border-radius: 10px; margin-bottom: 8px; opacity: 0; animation: slideIn 0.5s ease forwards; }
-@keyframes slideIn { from { opacity: 0; transform: translateX(-30px) scale(0.95); } to { opacity: 1; transform: translateX(0) scale(1); } }
-.leader-row.first { border: 2px solid #facc15; background: linear-gradient(90deg, #1a1a05, #2a2200); animation: slideIn 0.5s ease forwards, glowGold 1.5s ease-in-out infinite 0.5s; }
-@keyframes glowGold { 0%,100% { box-shadow: 0 0 5px #facc15; transform: scale(1); } 50% { box-shadow: 0 0 20px #facc15; transform: scale(1.02); } }
-.leader-row.new-entry { border: 2px solid #22c55e; background: #052e16; animation: popNew 0.6s ease forwards; }
-@keyframes popNew { 0% { opacity: 0; transform: scale(0.8); } 50% { transform: scale(1.08); } 100% { opacity: 1; transform: scale(1); } }
-.leader-crown { font-size: 18px; animation: bounceCrown 1s ease-in-out infinite; display: inline-block; }
-@keyframes bounceCrown { 0%,100% { transform: translateY(0) rotate(-5deg); } 50% { transform: translateY(-4px) rotate(5deg); } }
-.badge { display: inline-block; background: #facc15; color: #052e16; font-size: 12px; font-weight: bold; padding: 4px 10px; border-radius: 20px; margin-left: 5px; }
-.timeline { border-left: 3px solid #22c55e; margin-left: 10px; padding-left: 18px; }
-.timeline-item { margin-bottom: 20px; position: relative; }
-.timeline-item::before { content: "●"; color: #facc15; position: absolute; left: -27px; top: 0; font-size: 18px; }
-.timeline-item b { color: white; }
-.timeline-item span { color: #94a3b8; font-size: 13px; }
+html{scroll-behavior:smooth}body{margin:0;font-family:Arial,sans-serif;background:#0a0f0d;color:#e2e8f0;padding-top:55px}
+nav{position:fixed;top:0;left:0;width:100%;background:rgba(10,15,13,0.95);border-bottom:2px solid #22c55e;display:flex;justify-content:center;gap:3px;padding:12px 3px;z-index:100;flex-wrap:wrap}
+nav a{color:white;text-decoration:none;font-weight:bold;font-size:12px;padding:8px 10px;border-radius:20px}
+nav a:hover{background:#22c55e;color:#052e16}
+nav a.fish{background:#38bdf8;color:#052e16}
+.header{background:linear-gradient(135deg,#052e16,#14532d,#22c55e);color:white;text-align:center;padding:40px 20px;border-bottom:3px solid #22c55e}
+.profile-pic{width:135px;height:135px;object-fit:cover;object-position:top;border-radius:50%;border:4px solid #22c55e;display:block;margin:0 auto;background:#0a0f0d;box-shadow:0 0 25px #22c55e}
+.typing{color:#facc15;font-weight:bold;font-size:17px;min-height:24px}
+.stats{display:flex;justify-content:center;gap:10px;margin-top:18px;flex-wrap:wrap}
+.stat{background:rgba(0,0,0,0.35);padding:12px 16px;border-radius:12px;text-align:center;min-width:80px}
+.stat b{font-size:20px;display:block;color:#facc15}
+.box{background:#111a17;margin:15px;padding:20px;border-radius:12px;border:1px solid #1e293b;scroll-margin-top:70px}
+h2{color:#22c55e;margin-top:0}
+.skill{display:inline-block;background:#14532d;color:#bbf7d0;padding:8px 14px;border-radius:20px;margin:5px;font-weight:bold}
+.bar-bg{background:#1e293b;border-radius:10px;height:10px;margin:6px 0 14px;overflow:hidden}
+.bar-fill{height:100%;background:linear-gradient(90deg,#22c55e,#facc15);border-radius:10px}
+.card{background:#0f1a15;border:1px solid #22c55e;padding:15px;border-radius:10px;margin-bottom:12px}
+.btn{display:inline-block;background:#22c55e;color:#052e16;padding:10px 20px;border-radius:20px;font-weight:bold;margin-top:10px;text-decoration:none;border:none;cursor:pointer}
+.game-area{background:#052e16;border:2px solid #22c55e;border-radius:12px;height:250px;position:relative;overflow:hidden;margin-top:15px}
+#player{width:65px;height:65px;object-fit:cover;object-position:top;border-radius:50%;border:3px solid #facc15;position:absolute;display:none;cursor:pointer}
+.game-stats{display:flex;justify-content:space-between;margin-top:10px;font-weight:bold;flex-wrap:wrap;gap:5px}
+input,textarea{width:100%;padding:12px;border-radius:10px;border:1px solid #22c55e;background:#0a0f0d;color:white;font-size:15px;box-sizing:border-box;margin-top:10px;font-family:Arial}
+.leader-row{display:flex;justify-content:space-between;align-items:center;background:#0f1a15;border:1px solid #1e293b;padding:10px 14px;border-radius:10px;margin-bottom:8px}
+.badge{display:inline-block;background:#facc15;color:#052e16;font-size:12px;font-weight:bold;padding:4px 10px;border-radius:20px;margin-left:5px}
+.timeline{border-left:3px solid #22c55e;margin-left:10px;padding-left:18px}
+.timeline-item{margin-bottom:20px;position:relative}
+.timeline-item::before{content:"●";color:#facc15;position:absolute;left:-27px;top:0;font-size:18px}
+.timeline-item b{color:white}.timeline-item span{color:#94a3b8;font-size:13px}
 </style>
 </head>
 <body>
+
 <nav>
 <a href="#about">About</a>
 <a href="#education">Education</a>
@@ -55,49 +46,49 @@ input, textarea { width: 100%; padding: 12px; border-radius: 10px; border: 1px s
 <a href="#skills">Skills</a>
 <a href="#projects">Projects</a>
 <a href="#game">Game</a>
+<a href="fishing.html" class="fish">🎣 Fishing</a>
 <a href="#contact">Contact</a>
 </nav>
+
 <div class="header">
 <img src="profile.png" class="profile-pic" alt="Calvhin Jhack">
 <h1>Calvhin Jhack C. Avendaño</h1>
 <div class="typing" id="typing"></div>
 <p>BSIT 1-D • Pasig Catholic College</p>
 <div class="stats">
-<div class="stat"><b>3+</b>Projects</div>
-<div class="stat"><b>2</b>Game Made</div>
+<div class="stat"><b>4+</b>Projects</div>
+<div class="stat"><b>2</b>Games Made</div>
 <div class="stat"><b>100%</b>Passion</div>
 </div>
 <a class="btn" href="#game">Play My Game 🎮</a>
+<a class="btn" href="fishing.html" style="background:#38bdf8;">🎣 Play Fish Tycoon</a>
 <button class="btn" onclick="downloadResume()" style="background:#facc15;">📄 Download Resume</button>
 </div>
+
 <div class="box" id="about">
 <h2>About Me <span class="badge">OPEN TO LEARN</span></h2>
 <p>Hi! I'm Calvhin, a BSIT 1-D student at Pasig Catholic College. I started with zero knowledge, now I'm building websites, making games, and exploring robotics.</p>
-<p>I'm not an expert yet — but I learn fast, I build every day, and I love turning ideas into real projects you can actually play and use.</p>
 <p><b>My Goal:</b> To become a Web Developer, Game Developer, and build Robotics projects that help people.</p>
-<button class="btn" onclick="downloadResume()">📄 Download My Resume</button>
 </div>
+
 <div class="box" id="education">
 <h2>🎓 Education</h2>
 <p><b>Bachelor of Science in Information Technology</b><br>BSIT 1-D • 1st Year College<br>Pasig Catholic College - Pasig City<br><i>2026 - Present</i></p>
 <p>📚 Currently learning: HTML, CSS, JavaScript, Basic Python, Arduino, Firebase</p>
 </div>
+
 <div class="box" id="journey">
 <h2>🚀 My Journey</h2>
 <div class="timeline">
-<div class="timeline-item"><b>2026 - Started BSIT at Pasig Catholic College</b><br><span>Started my journey in IT. Learned what programming really is.</span></div>
-<div class="timeline-item"><b>2026 - Built My First Website</b><br><span>Made my first portfolio with HTML & CSS. It actually worked!</span></div>
-<div class="timeline-item"><b>2026 - Built Catch Calvhin Game</b><br><span>Made a playable game with sound, levels, and online leaderboard using Firebase.</span></div>
-<div class="timeline-item"><b>2026 - Learning Robotics & Arduino</b><br><span>Exploring sensors, motors, and how to make robots move.</span></div>
+<div class="timeline-item"><b>2026 - Started BSIT at Pasig Catholic College</b><br><span>Started my journey in IT.</span></div>
+<div class="timeline-item"><b>2026 - Built My First Website</b><br><span>Made my first portfolio with HTML & CSS.</span></div>
+<div class="timeline-item"><b>2026 - Built Catch Calvhin Game</b><br><span>Playable game with sound, levels, leaderboard.</span></div>
+<div class="timeline-item"><b>2026 - Built Fish Tycoon Game</b><br><span>Catch, Sell, Buy Rods, Pets, Boss Fish, Maps, Index!</span></div>
+<div class="timeline-item"><b>2026 - Learning Robotics & Arduino</b><br><span>Exploring sensors, motors, and robots.</span></div>
 <div class="timeline-item"><b>Future - Become a Full Developer</b><br><span>Goal: Web Developer + Game Developer + Robotics Engineer.</span></div>
 </div>
 </div>
-<div class="box">
-<h2>What I Do</h2>
-<div class="card"><b>🌐 Web Developer</b><br>Building clean, responsive websites using HTML, CSS, and JavaScript. Like this portfolio!</div>
-<div class="card"><b>🎮 Game Developer</b><br>Learning game logic, scoring, levels, leaderboards, and making fun games you can play on your phone.</div>
-<div class="card"><b>🤖 Robotics</b><br>Interested in Arduino, sensors, and making robots move and solve problems.</div>
-</div>
+
 <div class="box" id="skills">
 <h2>⚡ My Skills</h2>
 <b>HTML</b><div class="bar-bg"><div class="bar-fill" style="width:85%"></div></div>
@@ -108,73 +99,60 @@ input, textarea { width: 100%; padding: 12px; border-radius: 10px; border: 1px s
 <span class="skill">HTML</span><span class="skill">CSS</span><span class="skill">JavaScript</span><span class="skill">Firebase</span><span class="skill">Arduino</span><span class="skill">Canva</span><span class="skill">Game Logic</span>
 </div>
 </div>
+
 <div class="box" id="projects">
 <h2>💻 My Projects</h2>
 <div class="card"><b>Project 1: Personal Portfolio Website</b> <span class="badge">LIVE</span><br>My first responsive website with Nav Bar, Game, and Online Leaderboard.</div>
-<div class="card"><b>Project 2: Catch Calvhin Game</b> <span class="badge">PLAYABLE</span><br>A mini game where you tap my photo as fast as you can! With sound + levels + live leaderboard using Firebase.</div>
+<div class="card"><b>Project 2: Catch Calvhin Game</b> <span class="badge">PLAYABLE</span><br>A mini game where you tap my photo as fast as you can! With sound + levels + live leaderboard.</div>
 <div class="card"><b>Project 3: Robotics / Arduino Project</b> <span class="badge">COMING SOON</span><br>A simple robotics project using sensors and Arduino.</div>
+<div class="card" style="border:2px solid #38bdf8;background:#082f49"><b>Project 4: Fish Tycoon 🎣</b> <span class="badge" style="background:#38bdf8">NEW</span><br>
+Catch fish, sell for coins, buy better rods, buy pets, fight BOSS fish, unlock Pond / Lake / Deep Sea, complete your Fish Index!
+<br><a class="btn" href="fishing.html" style="background:#38bdf8">▶ Play Fish Tycoon Now</a></div>
 </div>
+
 <div class="box" id="game">
-<h2>🎮 My Game: Catch Calvhin! - LEVEL SYSTEM</h2>
-<p>Tap <b>my face</b> as fast as you can! <br><b>Level 1:</b> Slow & Big • <b>Level 2 (5 pts):</b> Faster • <b>Level 3 (10 pts):</b> Super Fast & Small!</p>
-<input type="text" id="playerName" placeholder="Enter your name (ex: Calvhin)" value="">
-<div class="game-stats">
-<span>Score: <span id="score">0</span></span>
-<span>Level: <span id="level">1</span></span>
-<span>Time: <span id="time">20</span>s</span>
-</div>
-<div class="game-area" id="gameArea">
-<img id="player" src="profile.png" alt="Tap me!">
-<p id="gameMsg" style="text-align:center; padding-top:100px; color:#bbf7d0;">Press START to play!</p>
-</div>
+<h2>🎮 My Game: Catch Calvhin!</h2>
+<p>Tap <b>my face</b> as fast as you can!</p>
+<input type="text" id="playerName" placeholder="Enter your name" value="">
+<div class="game-stats"><span>Score: <span id="score">0</span></span><span>Level: <span id="level">1</span></span><span>Time: <span id="time">20</span>s</span></div>
+<div class="game-area" id="gameArea"><img id="player" src="profile.png" alt="Tap me!"><p id="gameMsg" style="text-align:center;padding-top:100px;color:#bbf7d0;">Press START to play!</p></div>
 <button class="btn" onclick="startGame()">▶ START GAME</button>
-<button class="btn" onclick="toggleSound()" id="soundBtn" style="background:#facc15; color:#052e16;">🔊 Sound: ON</button>
-<button class="btn" onclick="toggleBgMusic()" id="bgBtn" style="background:#a78bfa; color:white;">🎵 Music: OFF</button>
-<button class="btn" onclick="resetGame()" style="background:#1e293b; color:white;">Reset</button>
+<button class="btn" onclick="resetGame()" style="background:#1e293b;color:white;">Reset</button>
 <h2 style="margin-top:25px;">🏆 Online Leaderboard - Top 10</h2>
-<p id="leaderStatus" style="color:#94a3b8; font-size:13px;">Connecting...</p>
 <div id="leaderboard"><p style="color:#94a3b8;">Loading...</p></div>
+<div style="text-align:center;margin-top:15px"><a class="btn" href="fishing.html" style="background:#38bdf8">🎣 Want harder game? Play Fish Tycoon - Boss + Pets →</a></div>
 </div>
+
 <div class="box" id="contact">
 <h2>📩 Contact Me</h2>
-<p>Want to work together? Or just want to beat my high score? Send me a message!</p>
 <input type="text" id="contactName" placeholder="Your Name">
 <input type="text" id="contactEmail" placeholder="Your Email">
-<textarea id="contactMsg" rows="4" placeholder="Your Message... ex: Hi Calvhin, nice portfolio!"></textarea>
+<textarea id="contactMsg" rows="4" placeholder="Your Message..."></textarea>
 <button class="btn" onclick="sendMessage()">Send Message 📩</button>
-<p id="contactStatus" style="color:#22c55e; font-weight:bold;"></p>
-<hr style="border-color:#1e293b; margin:20px 0;">
+<p id="contactStatus" style="color:#22c55e;font-weight:bold;"></p>
+<hr style="border-color:#1e293b;margin:20px 0;">
 <p>Instagram: @cj24008<br>Facebook: Calvhin Jhack Avendaño<br>School: Pasig Catholic College</p>
-<a href="mailto:calvhinjhackavendano@gmail.com" style="display:inline-block; background:#22c55e; color:#052e16; padding:12px 20px; border-radius:20px; font-weight:bold; text-decoration:none; word-break:break-all;">calvhinjhackavendano@gmail.com</a>
+<a href="mailto:calvhinjhackavendano@gmail.com" style="display:inline-block;background:#22c55e;color:#052e16;padding:12px 20px;border-radius:20px;font-weight:bold;text-decoration:none;">calvhinjhackavendano@gmail.com</a>
 </div>
-<p style="text-align:center; color:#64748b; padding-bottom:20px;">© 2026 Calvhin Jhack C. Avendaño • BSIT 1-D • Pasig Catholic College<br>Made with ❤️ + HTML, CSS, JavaScript & Firebase</p>
+
+<p style="text-align:center;color:#64748b;padding-bottom:20px;">© 2026 Calvhin Jhack C. Avendaño • BSIT 1-D • Pasig Catholic College</p>
+
 <script>
-const firebaseConfig = { apiKey: "AIzaSyCLx2dK-pUFyfZmvDE3HwNbo35nz1VOjUk", authDomain: "calvhin-leaderboard.firebaseapp.com", databaseURL: "https://calvhin-leaderboard-default-rtdb.firebaseio.com", projectId: "calvhin-leaderboard", storageBucket: "calvhin-leaderboard.firebasestorage.app", messagingSenderId: "281868186438", appId: "1:281868186438:web:381dc8912579bd83606b47", measurementId: "G-0CN4BTBH5J" };
-let db = null;
-try { firebase.initializeApp(firebaseConfig); db = firebase.database(); } catch(e) { document.getElementById('leaderStatus').textContent = '⚠️ Firebase error'; }
-let words = ["Web Developer 💻", "Game Developer 🎮", "Robotics Enthusiast 🤖", "BSIT 1-D Student 🎓"];
-let wi = 0, ci = 0, deleting = false;
-function typeEffect() { let el = document.getElementById('typing'); let word = words[wi]; if (!deleting) { ci++; el.textContent = word.slice(0, ci) + "|"; if (ci === word.length) { deleting = true; setTimeout(typeEffect, 1200); return; } } else { ci--; el.textContent = word.slice(0, ci) + "|"; if (ci === 0) { deleting = false; wi = (wi + 1) % words.length; } } setTimeout(typeEffect, deleting ? 40 : 90); }
-typeEffect();
-function downloadResume() { window.open('resume.pdf', '_blank'); }
-function sendMessage() { let name = document.getElementById('contactName').value.trim(); let email = document.getElementById('contactEmail').value.trim(); let msg = document.getElementById('contactMsg').value.trim(); if (!name || !msg) { document.getElementById('contactStatus').textContent = '⚠️ Please fill your name and message!'; return; } if (db) db.ref('messages').push({ name: name, email: email, message: msg, time: Date.now() }); document.getElementById('contactStatus').textContent = '✅ Message sent! Thank you, ' + name + '! I will reply soon.'; document.getElementById('contactName').value = ''; document.getElementById('contactEmail').value = ''; document.getElementById('contactMsg').value = ''; }
-let soundOn = true, audioCtx = null;
-function getAudio() { if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)(); if (audioCtx.state === 'suspended') audioCtx.resume(); return audioCtx; }
-function playPop() { if (!soundOn) return; try { let ctx = getAudio(); let osc = ctx.createOscillator(); let gain = ctx.createGain(); osc.connect(gain); gain.connect(ctx.destination); osc.frequency.setValueAtTime(600, ctx.currentTime); osc.frequency.exponentialRampToValueAtTime(1000, ctx.currentTime + 0.08); gain.gain.setValueAtTime(0.2, ctx.currentTime); gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.12); osc.start(); osc.stop(ctx.currentTime + 0.12); } catch(e) {} }
-function toggleSound() { soundOn = !soundOn; document.getElementById('soundBtn').textContent = soundOn ? '🔊 Sound: ON' : '🔇 Sound: OFF'; }
-let bgMusicOn = false, bgTimer = null, bgNoteIndex = 0;
-let bgMelody = [523.25, 659.25, 783.99, 659.25, 523.25, 587.33, 659.25, 783.99, 1046.5, 783.99, 659.25, 523.25];
-function playBgNote() { try { let ctx = getAudio(); let freq = bgMelody[bgNoteIndex % bgMelody.length]; bgNoteIndex++; let osc = ctx.createOscillator(); let gain = ctx.createGain(); let osc2 = ctx.createOscillator(); let gain2 = ctx.createGain(); osc.type = 'triangle'; osc2.type = 'sine'; osc.frequency.setValueAtTime(freq, ctx.currentTime); osc2.frequency.setValueAtTime(freq / 2, ctx.currentTime); gain.gain.setValueAtTime(0.08, ctx.currentTime); gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.5); gain2.gain.setValueAtTime(0.05, ctx.currentTime); gain2.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.6); osc.connect(gain); gain.connect(ctx.destination); osc2.connect(gain2); gain2.connect(ctx.destination); osc.start(); osc2.start(); osc.stop(ctx.currentTime + 0.5); osc2.stop(ctx.currentTime + 0.6); } catch(e) {} }
-function toggleBgMusic() { bgMusicOn = !bgMusicOn; document.getElementById('bgBtn').textContent = bgMusicOn ? '🎵 Music: ON' : '🎵 Music: OFF'; if (bgMusicOn) { playBgNote(); bgTimer = setInterval(playBgNote, 350); } else { clearInterval(bgTimer); } }
-let score = 0, timeLeft = 20, gameTimer = null, moveTimer = null, playing = false, level = 1;
-function getLevel() { if (score >= 10) return 3; if (score >= 5) return 2; return 1; }
-function updateLevel() { level = getLevel(); document.getElementById('level').textContent = level; let p = document.getElementById('player'); if (level === 1) { p.style.width = '65px'; p.style.height = '65px'; } if (level === 2) { p.style.width = '55px'; p.style.height = '55px'; } if (level === 3) { p.style.width = '40px'; p.style.height = '40px'; } clearInterval(moveTimer); let speed = level === 1 ? 800 : level === 2 ? 550 : 350; if (playing) moveTimer = setInterval(movePlayer, speed); }
-function startGame() { if (playing) return; playing = true; score = 0; timeLeft = 20; level = 1; document.getElementById('score').textContent = score; document.getElementById('time').textContent = timeLeft; document.getElementById('level').textContent = level; document.getElementById('gameMsg').style.display = 'none'; document.getElementById('player').style.display = 'block'; if (!bgMusicOn) { toggleBgMusic(); } updateLevel(); movePlayer(); moveTimer = setInterval(movePlayer, 800); gameTimer = setInterval(function() { timeLeft--; document.getElementById('time').textContent = timeLeft; if (timeLeft <= 0) endGame(); }, 1000); }
-function movePlayer() { let area = document.getElementById('gameArea'); let p = document.getElementById('player'); let size = p.clientWidth || 65; p.style.left = Math.floor(Math.random() * (area.clientWidth - size - 10)) + 'px'; p.style.top = Math.floor(Math.random() * (area.clientHeight - size - 10)) + 'px'; }
-function endGame() { playing = false; clearInterval(gameTimer); clearInterval(moveTimer); document.getElementById('player').style.display = 'none'; document.getElementById('gameMsg').style.display = 'block'; let name = document.getElementById('playerName').value.trim() || 'Player'; document.getElementById('gameMsg').textContent = 'Time Up! ' + name + ' reached Level ' + level + ' with ' + score + ' pts! 😂'; if (score > 0 && db) db.ref('leaderboard').push({ name: name, score: score, level: level, time: Date.now() }); }
-function resetGame() { playing = false; clearInterval(gameTimer); clearInterval(moveTimer); score = 0; timeLeft = 20; level = 1; document.getElementById('score').textContent = score; document.getElementById('time').textContent = timeLeft; document.getElementById('level').textContent = level; document.getElementById('player').style.display = 'none'; document.getElementById('player').style.width = '65px'; document.getElementById('player').style.height = '65px'; document.getElementById('gameMsg').style.display = 'block'; document.getElementById('gameMsg').textContent = 'Press START to play!'; }
-document.getElementById('player').addEventListener('click', function() { if (!playing) return; score++; playPop(); document.getElementById('score').textContent = score; updateLevel(); movePlayer(); });
-if (db) { db.ref('leaderboard').orderByChild('score').limitToLast(10).on('value', function(snapshot) { let box = document.getElementById('leaderboard'); let data = snapshot.val(); if (!data) { box.innerHTML = '<p style="color:#94a3b8;">No scores yet. Be the first!</p>'; return; } let arr = Object.values(data).sort((a,b) => b.score - a.score); let medals = ['🥇','🥈','🥉','4️⃣','5️⃣','6️⃣','7️⃣','8️⃣','9️⃣','🔟']; let html = ''; arr.forEach(function(p, i) { let cls = i === 0 ? 'leader-row first' : 'leader-row'; let crown = i === 0 ? '<span class="leader-crown">👑</span> ' : ''; let delay = (i * 0.1) + 's'; html += '<div class="' + cls + '" style="animation-delay:' + delay + '"><span><b>' + crown + medals[i] + ' ' + p.name + '</b></span><span><b>' + p.score + ' pts • Lv' + (p.level||1) + '</b></span></div>'; }); box.innerHTML = html; document.getElementById('leaderStatus').textContent = '🟢 Live - Everyone sees the same leaderboard!'; }); }
+const firebaseConfig={apiKey:"AIzaSyCLx2dK-pUFyfZmvDE3HwNbo35nz1VOjUk",authDomain:"calvhin-leaderboard.firebaseapp.com",databaseURL:"https://calvhin-leaderboard-default-rtdb.firebaseio.com",projectId:"calvhin-leaderboard",storageBucket:"calvhin-leaderboard.firebasestorage.app",messagingSenderId:"281868186438",appId:"1:281868186438:web:381dc8912579bd83606b47"};
+let db=null; try{firebase.initializeApp(firebaseConfig);db=firebase.database();}catch(e){}
+let words=["Web Developer 💻","Game Developer 🎮","Robotics Enthusiast 🤖","BSIT 1-D Student 🎓"];let wi=0,ci=0,deleting=false;
+function typeEffect(){let el=document.getElementById('typing');let word=words[wi];if(!deleting){ci++;el.textContent=word.slice(0,ci)+"|";if(ci===word.length){deleting=true;setTimeout(typeEffect,1200);return;}}else{ci--;el.textContent=word.slice(0,ci)+"|";if(ci===0){deleting=false;wi=(wi+1)%words.length;}}setTimeout(typeEffect,deleting?40:90);}typeEffect();
+function downloadResume(){window.open('resume.pdf','_blank');}
+function sendMessage(){let n=document.getElementById('contactName').value.trim();let e=document.getElementById('contactEmail').value.trim();let m=document.getElementById('contactMsg').value.trim();if(!n||!m){document.getElementById('contactStatus').textContent='⚠️ Please fill your name and message!';return;}if(db)db.ref('messages').push({name:n,email:e,message:m,time:Date.now()});document.getElementById('contactStatus').textContent='✅ Message sent! Thank you, '+n+'!';document.getElementById('contactName').value='';document.getElementById('contactEmail').value='';document.getElementById('contactMsg').value='';}
+let score=0,timeLeft=20,gameTimer=null,moveTimer=null,playing=false,level=1;
+function getLevel(){if(score>=10)return 3;if(score>=5)return 2;return 1;}
+function updateLevel(){level=getLevel();document.getElementById('level').textContent=level;let p=document.getElementById('player');p.style.width=level===1?'65px':level===2?'55px':'40px';p.style.height=p.style.width;clearInterval(moveTimer);let speed=level===1?800:level===2?550:350;if(playing)moveTimer=setInterval(movePlayer,speed);}
+function startGame(){if(playing)return;playing=true;score=0;timeLeft=20;level=1;document.getElementById('score').textContent=score;document.getElementById('time').textContent=timeLeft;document.getElementById('level').textContent=level;document.getElementById('gameMsg').style.display='none';document.getElementById('player').style.display='block';updateLevel();movePlayer();moveTimer=setInterval(movePlayer,800);gameTimer=setInterval(function(){timeLeft--;document.getElementById('time').textContent=timeLeft;if(timeLeft<=0)endGame();},1000);}
+function movePlayer(){let area=document.getElementById('gameArea');let p=document.getElementById('player');let size=p.clientWidth||65;p.style.left=Math.floor(Math.random()*(area.clientWidth-size-10))+'px';p.style.top=Math.floor(Math.random()*(area.clientHeight-size-10))+'px';}
+function endGame(){playing=false;clearInterval(gameTimer);clearInterval(moveTimer);document.getElementById('player').style.display='none';document.getElementById('gameMsg').style.display='block';let name=document.getElementById('playerName').value.trim()||'Player';document.getElementById('gameMsg').textContent='Time Up! '+name+' reached Level '+level+' with '+score+' pts! 😂';if(score>0&&db)db.ref('leaderboard').push({name:name,score:score,level:level,time:Date.now()});}
+function resetGame(){playing=false;clearInterval(gameTimer);clearInterval(moveTimer);score=0;timeLeft=20;level=1;document.getElementById('score').textContent=score;document.getElementById('time').textContent=timeLeft;document.getElementById('level').textContent=level;document.getElementById('player').style.display='none';document.getElementById('gameMsg').style.display='block';document.getElementById('gameMsg').textContent='Press START to play!';}
+document.getElementById('player').addEventListener('click',function(){if(!playing)return;score++;document.getElementById('score').textContent=score;updateLevel();movePlayer();});
+if(db){db.ref('leaderboard').orderByChild('score').limitToLast(10).on('value',function(snap){let box=document.getElementById('leaderboard');let data=snap.val();if(!data){box.innerHTML='<p>No scores yet.</p>';return;}let arr=Object.values(data).sort((a,b)=>b.score-a.score);let medals=['🥇','🥈','🥉','4️⃣','5️⃣','6️⃣','7️⃣','8️⃣','9️⃣','🔟'];box.innerHTML='';arr.forEach(function(p,i){box.innerHTML+='<div class="leader-row"><span><b>'+medals[i]+' '+p.name+'</b></span><span><b>'+p.score+' pts • Lv'+(p.level||1)+'</b></span></div>';});});}
 </script>
 </body>
-                  </html>
+                                                                                                                           </html>
