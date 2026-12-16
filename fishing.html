@@ -3,133 +3,129 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Fish Tycoon v2 - Boss + Pets</title>
-<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
+<title>Fish Tycoon - Fixed</title>
 <style>
-body{margin:0;font-family:Arial;background:#071a2e;color:white;padding:10px;padding-bottom:40px}
+body{margin:0;font-family:Arial;background:#071a2e;color:white;padding:10px}
 h1{text-align:center;color:#facc15;margin:5px}
 .top{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
-.stat{background:#0f2a44;padding:10px 14px;border-radius:12px;text-align:center;min-width:90px;border:1px solid #22c55e}
+.stat{background:#0f2a44;padding:10px 14px;border-radius:12px;text-align:center;min-width:85px;border:1px solid #22c55e}
 .stat b{color:#facc15;font-size:19px;display:block}
 .box{background:#0f2238;margin:12px 0;padding:15px;border-radius:14px;border:1px solid #1e3a5f}
-button{background:#22c55e;color:#052e16;border:none;padding:11px 16px;border-radius:20px;font-weight:bold;cursor:pointer;margin:4px}
-button:disabled{background:#334155;color:#94a3b8;cursor:not-allowed}
-.btn-yellow{background:#facc15}.btn-purple{background:#a78bfa;color:white}.btn-dark{background:#1e293b;color:white}.btn-red{background:#ef4444;color:white}
-.water{height:260px;background:linear-gradient(#38bdf8,#0369a1,#082f49);border-radius:14px;position:relative;overflow:hidden;text-align:center;border:2px solid #22c55e}
-.water.boss-mode{border:3px solid #ef4444;box-shadow:0 0 25px #ef4444;animation:shake .3s infinite}
-@keyframes shake{0%,100%{transform:translateX(0)}50%{transform:translateX(3px)}}
+button{background:#22c55e;color:#052e16;border:none;padding:12px 16px;border-radius:20px;font-weight:bold;cursor:pointer;margin:4px}
+button:disabled{background:#334155;color:#94a3b8}
+.btn-yellow{background:#facc15}.btn-purple{background:#a78bfa;color:white}.btn-dark{background:#1e293b;color:white}
+.water{height:250px;background:linear-gradient(#38bdf8,#0369a1,#082f49);border-radius:14px;position:relative;overflow:hidden;text-align:center;border:2px solid #22c55e}
+.water.boss{border:3px solid #ef4444;box-shadow:0 0 20px #ef4444}
 #fishEmoji{font-size:70px;position:absolute;left:50%;top:80px;transform:translateX(-50%);display:none;cursor:pointer}
 #bobber{font-size:40px;position:absolute;left:50%;top:30px;transform:translateX(-50%);display:none}
 #biteBar{height:18px;background:#1e293b;border-radius:10px;overflow:hidden;margin:10px 0;display:none}
 #biteFill{height:100%;width:50%;background:#facc15}
-#bossBar{height:20px;background:#1e293b;border-radius:10px;overflow:hidden;margin:10px 0;display:none;border:1px solid #ef4444}
-#bossFill{height:100%;width:100%;background:linear-gradient(90deg,#ef4444,#facc15);transition:.2s}
+#bossBar{height:20px;background:#1e293b;border-radius:10px;overflow:hidden;margin:10px 0;display:none}
+#bossFill{height:100%;width:100%;background:#ef4444}
 .fishCard{background:#071a2e;border:1px solid #334155;padding:10px;border-radius:10px;margin:6px 0;display:flex;justify-content:space-between;align-items:center}
-.rarity-Common{border-left:5px solid #94a3b8}.rarity-Uncommon{border-left:5px solid #22c55e}.rarity-Rare{border-left:5px solid #38bdf8}.rarity-Epic{border-left:5px solid #a855f7}.rarity-Legendary{border-left:5px solid #facc15}.rarity-Mythic{border-left:5px solid #ef4444}.rarity-Secret{border-left:5px solid #f472b6;box-shadow:0 0 15px #f472b6}.rarity-BOSS{border-left:5px solid #ef4444;box-shadow:0 0 15px #ef4444;background:#2a0a0a}
 .tabs{display:flex;gap:5px;flex-wrap:wrap;justify-content:center}
 .tab{background:#1e293b;color:white}.tab.active{background:#facc15;color:black}
-select,input{width:100%;padding:11px;border-radius:10px;background:#071a2e;color:white;border:1px solid #22c55e;box-sizing:border-box;margin-top:8px}
-.leader-row{display:flex;justify-content:space-between;background:#071a2e;padding:10px;border-radius:10px;margin:6px 0;border:1px solid #334155}
+input{width:100%;padding:11px;border-radius:10px;background:#071a2e;color:white;border:1px solid #22c55e;box-sizing:border-box;margin-top:8px}
+.leader-row{display:flex;justify-content:space-between;background:#071a2e;padding:10px;border-radius:10px;margin:6px 0}
 #msg{text-align:center;min-height:24px;color:#facc15;font-weight:bold}
-.pet-active{border:2px solid #facc15}
+a.back{background:white;color:#071a2e;padding:10px 16px;border-radius:20px;font-weight:bold;text-decoration:none;display:inline-block}
 </style>
 </head>
 <body>
-<h1>🎣 FISH TYCOON v2</h1>
-<p style="text-align:center;color:#94a3b8;margin:0">Boss + Pets + Auto-Fisher</p>
+
+<!-- BACK BUTTON - ALWAYS WORKS BECAUSE IT'S A LINK, NOT JS -->
+<div style="display:flex;justify-content:space-between;gap:10px">
+<a class="back" href="index.html">← Back to Portfolio</a>
+<a class="back" href="index.html" style="background:#22c55e">🏠 Home</a>
+<button id="reloadBtn" class="btn-dark">🔄 Reload</button>
+</div>
+
+<h1>🎣 FISH TYCOON FIXED</h1>
+<p style="text-align:center;color:#94a3b8">If buttons work now, the old file had a JS error</p>
 
 <div class="top">
-<div class="stat">💰 Coins<b id="coins">0</b></div>
+<div class="stat">💰 Coins<b id="coins">50</b></div>
 <div class="stat">🎣 Rod<b id="rodName">Old Stick</b></div>
 <div class="stat">🗺️ Map<b id="mapName">Pond</b></div>
 <div class="stat">🐟 Caught<b id="totalCaught">0</b></div>
-<div class="stat">👹 Boss Kills<b id="bossKills">0</b></div>
-<div class="stat">🐾 Pets<b id="petCount">0</b></div>
+<div class="stat">👹 Boss<b id="bossKills">0</b></div>
 </div>
 
 <div class="box">
 <div class="tabs">
-<button class="tab active" onclick="showTab('play',this)">🎮 Play</button>
-<button class="tab" onclick="showTab('shop',this)">🛒 Shop</button>
-<button class="tab" onclick="showTab('pets',this)">🐾 Pets</button>
-<button class="tab" onclick="showTab('maps',this)">🗺️ Maps</button>
-<button class="tab" onclick="showTab('index',this)">📖 Index</button>
-<button class="tab" onclick="showTab('board',this)">🏆 Leaderboard</button>
+<button class="tab active" data-tab="play">🎮 Play</button>
+<button class="tab" data-tab="shop">🛒 Shop</button>
+<button class="tab" data-tab="pets">🐾 Pets</button>
+<button class="tab" data-tab="maps">🗺️ Maps</button>
+<button class="tab" data-tab="index">📖 Index</button>
+<button class="tab" data-tab="board">🏆 Board</button>
 </div>
 
 <div id="tab-play">
-<p id="msg">Press CAST! Boss appears every 10 catches + 10% random!</p>
-<div class="water" id="water">
-<div id="bobber">🎣</div>
-<div id="fishEmoji">🐟</div>
-<p id="waterText" style="padding-top:170px;color:#e0f2fe">Pond - Calm water...</p>
-</div>
+<p id="msg">Press CAST!</p>
+<div class="water" id="water"><div id="bobber">🎣</div><div id="fishEmoji">🐟</div><p id="waterText" style="padding-top:170px">Pond</p></div>
 <div id="biteBar"><div id="biteFill"></div></div>
 <div id="bossBar"><div id="bossFill"></div></div>
-<p id="bossText" style="text-align:center;color:#ef4444;font-weight:bold;display:none">👹 BOSS! TAP THE FISH FAST!</p>
-<p style="text-align:center;font-size:13px">Normal: Keep bar in GREEN • Boss: Tap fish to damage it!</p>
-<button class="btn-yellow" style="width:100%;font-size:18px" onclick="cast()" id="castBtn">🎣 CAST LINE</button>
-<button class="btn-purple" style="width:100%" onclick="reel()" id="reelBtn" disabled>⚡ REEL IN!</button>
+<p id="bossText" style="text-align:center;color:#ef4444;font-weight:bold;display:none">👹 BOSS! TAP THE FISH!</p>
+<button class="btn-yellow" style="width:100%;font-size:18px" id="castBtn">🎣 CAST LINE</button>
+<button class="btn-purple" style="width:100%" id="reelBtn" disabled>⚡ REEL IN!</button>
 <div style="background:#071a2e;padding:10px;border-radius:10px;margin-top:10px">
-<b>🤖 Auto-Fisher</b> <span id="autoStatus">OFF</span><br><small id="autoDesc">Buy a Pet to unlock. Pets auto-catch every 8-15 sec.</small><br>
-<button onclick="toggleAuto()" id="autoBtn" class="btn-dark">Turn ON Auto-Fisher</button>
-<p style="color:#94a3b8;font-size:12px">Auto catch gives 60% coins of normal fish. No boss from auto.</p>
+<b>🤖 Auto-Fisher</b> <span id="autoStatus">OFF - Buy a Pet first</span><br>
+<button id="autoBtn" class="btn-dark">Turn ON Auto-Fisher</button>
 </div>
-<h3>🎒 Backpack</h3>
-<div id="backpack"></div>
-<button onclick="sellAll()" class="btn-yellow">💰 SELL ALL FISH</button>
-<input id="playerName" placeholder="Your name for leaderboard" value="Player">
-<button onclick="saveScore()" class="btn-purple">🏆 Save Score</button>
+<h3>🎒 Backpack</h3><div id="backpack"></div>
+<button id="sellBtn" class="btn-yellow">💰 SELL ALL</button>
+<input id="playerName" placeholder="Your name" value="Player">
+<button id="saveBtn" class="btn-purple">🏆 Save Score</button>
 </div>
 
 <div id="tab-shop" style="display:none"><h3>🛒 Rod Shop</h3><div id="shop"></div></div>
-<div id="tab-pets" style="display:none"><h3>🐾 Pet Shop - Permanent Bonus!</h3><p style="color:#94a3b8">Pets stack! More pets = More luck + Auto-Fisher faster</p><div id="pets"></div><h3>Your Pets</h3><div id="myPets"></div></div>
+<div id="tab-pets" style="display:none"><h3>🐾 Pet Shop</h3><div id="pets"></div><h3>Your Pets</h3><div id="myPets"></div></div>
 <div id="tab-maps" style="display:none"><h3>🗺️ Maps</h3><div id="maps"></div></div>
-<div id="tab-index" style="display:none"><h3>📖 Fish Index - <span id="indexCount"></span></h3><div id="index"></div></div>
-<div id="tab-board" style="display:none"><h3>🏆 Top Fishermen</h3><p id="leaderStatus" style="color:#94a3b8">Connecting...</p><div id="leaderboard"></div></div>
+<div id="tab-index" style="display:none"><h3>📖 Index <span id="indexCount"></span></h3><div id="index"></div></div>
+<div id="tab-board" style="display:none"><h3>🏆 Leaderboard (Local)</h3><div id="leaderboard"></div><p style="color:#94a3b8;font-size:12px">Local leaderboard for now - works even without internet. Firebase version later.</p></div>
+</div>
+
+<div style="text-align:center;margin:20px 0">
+<a class="back" href="index.html">← Back to Portfolio</a>
+<a class="back" href="index.html#game" style="background:#22c55e;margin-left:8px">🎮 Catch Calvhin</a>
 </div>
 
 <script>
-const firebaseConfig={apiKey:"AIzaSyCLx2dK-pUFyfZmvDE3HwNbo35nz1VOjUk",authDomain:"calvhin-leaderboard.firebaseapp.com",databaseURL:"https://calvhin-leaderboard-default-rtdb.firebaseio.com",projectId:"calvhin-leaderboard",storageBucket:"calvhin-leaderboard.firebasestorage.app",messagingSenderId:"281868186438",appId:"1:281868186438:web:381dc8912579bd83606b47"};
-let db=null; try{firebase.initializeApp(firebaseConfig);db=firebase.database();}catch(e){}
-
+// === NO FIREBASE HERE - SO IT CANNOT BREAK BUTTONS ===
 const RODS=[
 {id:0,name:"Old Stick",price:0,power:1,desc:"Starter"},
-{id:1,name:"Wood Rod",price:100,power:2,desc:"+ Rare chance"},
-{id:2,name:"Iron Rod",price:350,power:3,desc:"+ Epic chance"},
-{id:3,name:"Golden Rod",price:900,power:5,desc:"+ Legendary chance"},
-{id:4,name:"Diamond Rod",price:2000,power:8,desc:"+ Mythic chance"},
+{id:1,name:"Wood Rod",price:100,power:2,desc:"+ Rare"},
+{id:2,name:"Iron Rod",price:350,power:3,desc:"+ Epic"},
+{id:3,name:"Golden Rod",price:900,power:5,desc:"+ Legendary"},
+{id:4,name:"Diamond Rod",price:2000,power:8,desc:"+ Mythic"},
 {id:5,name:"Calvhin Mythic Rod",price:5000,power:12,desc:"Can catch SECRET!"},
 ];
 const MAPS=[
-{id:0,name:"Pond",price:0,mult:1,desc:"Easy",color:"linear-gradient(#38bdf8,#0369a1,#082f49)"},
-{id:1,name:"Lake",price:500,mult:1.6,desc:"Medium - More Epic",color:"linear-gradient(#22c55e,#14532d,#052e16)"},
-{id:2,name:"Deep Sea",price:1500,mult:2.5,desc:"HARD - Legendary/Mythic/Secret!",color:"linear-gradient(#1e1b4b,#312e81,#020617)"},
+{id:0,name:"Pond",price:0,desc:"Easy",color:"linear-gradient(#38bdf8,#0369a1,#082f49)"},
+{id:1,name:"Lake",price:500,desc:"Medium",color:"linear-gradient(#22c55e,#14532d,#052e16)"},
+{id:2,name:"Deep Sea",price:1500,desc:"HARD - Secret!",color:"linear-gradient(#1e1b4b,#312e81,#020617)"},
 ];
 const PETS=[
-{id:0,name:"Lucky Cat 🐱",price:150,bonus:" +1 coin/sec • +2% Rare",cps:1,luck:2,emoji:"🐱"},
-{id:1,name:"Fishing Dog 🐶",price:400,bonus:" +3 coins/sec • +5% Epic",cps:3,luck:5,emoji:"🐶"},
-{id:2,name:"Golden Duck 🦆",price:1000,bonus:" +8 coins/sec • +8% Legendary",cps:8,luck:8,emoji:"🦆"},
-{id:3,name:"Baby Dragon 🐲",price:2500,bonus:" +20 coins/sec • +12% Mythic • +5% Boss Chance",cps:20,luck:12,emoji:"🐲"},
-{id:4,name:"Calvhin Spirit 👻",price:6000,bonus:" +50 coins/sec • +20% Secret • Auto-Fisher x2",cps:50,luck:20,emoji:"👻"},
+{id:0,name:"Lucky Cat 🐱",price:150,cps:1,desc:"+1 coin/sec"},
+{id:1,name:"Fishing Dog 🐶",price:400,cps:3,desc:"+3 coins/sec"},
+{id:2,name:"Golden Duck 🦆",price:1000,cps:8,desc:"+8 coins/sec"},
+{id:3,name:"Baby Dragon 🐲",price:2500,cps:20,desc:"+20 coins/sec + Boss chance"},
+{id:4,name:"Calvhin Spirit 👻",price:6000,cps:50,desc:"+50 coins/sec + Auto x2"},
 ];
 const FISH=[
 {name:"Minnow",emoji:"🐟",rarity:"Common",price:5},
 {name:"Tilapia",emoji:"🐠",rarity:"Common",price:10},
 {name:"Carp",emoji:"🐡",rarity:"Common",price:15},
 {name:"Bluegill",emoji:"🐟",rarity:"Uncommon",price:25},
-{name:"Catfish",emoji:"🐈‍⬛🐟",rarity:"Uncommon",price:35},
+{name:"Catfish",emoji:"🐟",rarity:"Uncommon",price:35},
 {name:"Koi",emoji:"🎏",rarity:"Uncommon",price:50},
 {name:"Rainbow Trout",emoji:"🌈🐟",rarity:"Rare",price:80},
 {name:"Bass",emoji:"🐬",rarity:"Rare",price:110},
-{name:"Piranha",emoji:"🦈",rarity:"Rare",price:140},
 {name:"Golden Koi",emoji:"✨🐟",rarity:"Epic",price:250},
 {name:"Electric Eel",emoji:"⚡🐍",rarity:"Epic",price:320},
-{name:"Shadow Shark",emoji:"🦈",rarity:"Epic",price:400},
 {name:"Dragon Fish",emoji:"🐉",rarity:"Legendary",price:800},
 {name:"Phoenix Fish",emoji:"🔥🐟",rarity:"Legendary",price:1000},
-{name:"Crystal Whale",emoji:"🐋",rarity:"Legendary",price:1200},
 {name:"Void Leviathan",emoji:"👾🐋",rarity:"Mythic",price:2500},
 {name:"God Fish",emoji:"👑🐟",rarity:"Mythic",price:3500},
 {name:"CALVHIN SECRET",emoji:"👦🐟",rarity:"Secret",price:10000},
@@ -137,158 +133,204 @@ const FISH=[
 const BOSSES=[
 {name:"KING CRAB 👑🦀",emoji:"🦀",price:600,hp:5,map:0},
 {name:"MEGA SHARK 🦈",emoji:"🦈",price:1500,hp:7,map:1},
-{name:"SEA SERPENT 🐍",emoji:"🐍",price:3000,hp:9,map:1},
 {name:"ABYSS LORD 👹",emoji:"👹",price:8000,hp:12,map:2},
 {name:"CALVHIN KRAKEN 🐙",emoji:"🐙",price:15000,hp:15,map:2},
 ];
 
-let coins=parseInt(localStorage.getItem('fish_coins')||'50');
-let rodId=parseInt(localStorage.getItem('fish_rod')||'0');
-let mapId=parseInt(localStorage.getItem('fish_map')||'0');
-let ownedRods=JSON.parse(localStorage.getItem('fish_rods')||'[0]');
-let ownedMaps=JSON.parse(localStorage.getItem('fish_maps')||'[0]');
-let ownedPets=JSON.parse(localStorage.getItem('fish_pets')||'[]');
-let backpack=JSON.parse(localStorage.getItem('fish_bag')||'[]');
-let indexCaught=JSON.parse(localStorage.getItem('fish_index')||'[]');
-let totalCaught=parseInt(localStorage.getItem('fish_total')||'0');
-let bossKills=parseInt(localStorage.getItem('fish_bossKills')||'0');
-let castsSinceBoss=parseInt(localStorage.getItem('fish_castsBoss')||'0');
-let autoOn=false, autoTimer=null, petTimer=null;
+let coins=50, rodId=0, mapId=0, ownedRods=[0], ownedMaps=[0], ownedPets=[], backpack=[], indexCaught=[], totalCaught=0, bossKills=0, castsSinceBoss=0;
+let fishing=false, biteActive=false, bitePos=50, biteDir=1, biteTimer=null, bossActive=false, bossHP=0, bossMax=1, bossFish=null, autoOn=false, autoTimer=null;
 
-let fishing=false, biteActive=false, bitePos=50, biteDir=1, biteTimer=null, waitTimer=null, currentFish=null;
-let bossActive=false, bossHP=0, bossMaxHP=1, bossFish=null, bossTimer=null;
+// Load save safely
+try{
+  let s=JSON.parse(localStorage.getItem('fish_save')||'{}');
+  if(s.coins!==undefined) coins=s.coins;
+  if(s.rodId!==undefined) rodId=s.rodId;
+  if(s.mapId!==undefined) mapId=s.mapId;
+  if(s.ownedRods) ownedRods=s.ownedRods;
+  if(s.ownedMaps) ownedMaps=s.ownedMaps;
+  if(s.ownedPets) ownedPets=s.ownedPets;
+  if(s.backpack) backpack=s.backpack;
+  if(s.indexCaught) indexCaught=s.indexCaught;
+  if(s.totalCaught) totalCaught=s.totalCaught;
+  if(s.bossKills) bossKills=s.bossKills;
+}catch(e){}
 
-function save(){localStorage.setItem('fish_coins',coins);localStorage.setItem('fish_rod',rodId);localStorage.setItem('fish_map',mapId);localStorage.setItem('fish_rods',JSON.stringify(ownedRods));localStorage.setItem('fish_maps',JSON.stringify(ownedMaps));localStorage.setItem('fish_pets',JSON.stringify(ownedPets));localStorage.setItem('fish_bag',JSON.stringify(backpack));localStorage.setItem('fish_index',JSON.stringify(indexCaught));localStorage.setItem('fish_total',totalCaught);localStorage.setItem('fish_bossKills',bossKills);localStorage.setItem('fish_castsBoss',castsSinceBoss);render();}
-function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
-function showTab(id,btn){['play','shop','pets','maps','index','board'].forEach(t=>document.getElementById('tab-'+t).style.display=t===id?'block':'none');document.querySelectorAll('.tab').forEach(b=>b.classList.remove('active'));btn.classList.add('active')}
-function getPetBonus(){let cps=0,luck=0;ownedPets.forEach(id=>{let p=PETS.find(x=>x.id===id);cps+=p.cps;luck+=p.luck});return {cps,luck}}
-function getRarityChance(){
-  let rod=RODS[rodId];let pet=getPetBonus();
-  let base={Common:55,Uncommon:25,Rare:12,Epic:5,Legendary:2,Mythic:0.8,Secret:0.2};
-  base.Secret=Math.max(0.1,0.2+(rod.power-1)*0.3+mapId*0.5+pet.luck*0.15);
-  base.Mythic=0.8+rod.power*0.4+mapId*0.6+pet.luck*0.1;
-  base.Legendary=2+rod.power*0.5+mapId+pet.luck*0.05;
-  base.Epic=5+rod.power*0.4+pet.luck*0.05;
-  base.Rare=12+rod.power*0.3;
-  return base;
-}
+function save(){ try{ localStorage.setItem('fish_save', JSON.stringify({coins,rodId,mapId,ownedRods,ownedMaps,ownedPets,backpack,indexCaught,totalCaught,bossKills})); }catch(e){} render(); }
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
 function pickFish(){
-  let chances=getRarityChance();let pool=[];
-  FISH.forEach(f=>{let w=chances[f.rarity]||0;if(f.rarity==='Secret'&&!(rodId>=4&&mapId>=2))w*=0.05;if(f.rarity==='Mythic'&&rodId<2)w*=0.2;if(f.rarity==='Legendary'&&rodId<1)w*=0.2;for(let i=0;i<Math.max(1,Math.round(w*10));i++)pool.push(f);});
+  let pool=[];
+  FISH.forEach(f=>{
+    let w= f.rarity==="Common"?50 : f.rarity==="Uncommon"?25 : f.rarity==="Rare"?12 : f.rarity==="Epic"?6 : f.rarity==="Legendary"?3 : f.rarity==="Mythic"?1.5 : 0.5;
+    w += rodId*0.5 + mapId;
+    if(f.rarity==="Secret" && !(rodId>=4 && mapId>=2)) w=w*0.05;
+    for(let i=0;i<Math.max(1,Math.round(w*2));i++) pool.push(f);
+  });
   return pool[Math.floor(Math.random()*pool.length)];
 }
-function shouldSpawnBoss(){
+
+// TABS - using addEventListener, not onclick
+document.querySelectorAll('.tab').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    document.querySelectorAll('.tab').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    ['play','shop','pets','maps','index','board'].forEach(t=>{
+      document.getElementById('tab-'+t).style.display = (t===btn.dataset.tab?'block':'none');
+    });
+  });
+});
+
+document.getElementById('reloadBtn').addEventListener('click', ()=>{ location.reload(); });
+
+document.getElementById('castBtn').addEventListener('click', ()=>{
+  if(bossActive) return;
+  if(fishing) return;
+  fishing=true;
+  document.getElementById('castBtn').disabled=true;
+  document.getElementById('reelBtn').disabled=true;
+  document.getElementById('msg').textContent="🎣 Casting... waiting...";
+  document.getElementById('bobber').style.display='block';
+  document.getElementById('fishEmoji').style.display='none';
   castsSinceBoss++;
-  let dragonOwned=ownedPets.includes(3)?5:0;
-  let randomChance=0.10+dragonOwned/100;
-  if(castsSinceBoss>=10) return true; // guaranteed every 10
-  return Math.random()<randomChance;
-}
-function pickBoss(){
-  let available=BOSSES.filter(b=>b.map<=mapId);
-  if(!available.length) available=[BOSSES[0]];
-  return available[Math.floor(Math.random()*available.length)];
-}
-function cast(){
-  if(fishing||bossActive) return; fishing=true;
-  document.getElementById('castBtn').disabled=true;document.getElementById('reelBtn').disabled=true;
-  document.getElementById('msg').textContent="🎣 Casting... waiting for bite...";
-  document.getElementById('bobber').style.display='block';document.getElementById('fishEmoji').style.display='none';
-  document.getElementById('waterText').textContent="Waiting...";
-  let isBoss=shouldSpawnBoss();
-  let rod=RODS[rodId];let wait=Math.max(1200,4000-rod.power*300-Math.random()*1000);
-  if(isBoss) wait=1500; // boss bites faster
-  waitTimer=setTimeout(()=>{
+  let isBoss = castsSinceBoss>=10 || Math.random()<0.10;
+  if(isBoss) castsSinceBoss=0;
+  setTimeout(()=>{
     if(isBoss){ startBoss(); return; }
     biteActive=true;
-    document.getElementById('msg').textContent="‼️ BITE! TAP REEL NOW!";
+    document.getElementById('msg').textContent="‼️ BITE! TAP REEL!";
     document.getElementById('reelBtn').disabled=false;
     document.getElementById('biteBar').style.display='block';
-    bitePos=50;biteDir=1;
+    bitePos=50; biteDir=1;
     biteTimer=setInterval(()=>{
-      bitePos+=biteDir*(4+Math.random()*4+rodId);
-      if(bitePos>90)biteDir=-1;if(bitePos<10)biteDir=1;
-      let fill=document.getElementById('biteFill');fill.style.width=bitePos+'%';fill.style.background=bitePos>35&&bitePos<65?'#22c55e':'#ef4444';
+      bitePos+=biteDir*(5+Math.random()*4);
+      if(bitePos>90) biteDir=-1; if(bitePos<10) biteDir=1;
+      let f=document.getElementById('biteFill'); f.style.width=bitePos+'%'; f.style.background=(bitePos>35&&bitePos<65)?'#22c55e':'#ef4444';
     },60);
-    setTimeout(()=>{if(biteActive) failBite();},4000);
-  },wait);
-}
-function failBite(){clearInterval(biteTimer);biteActive=false;fishing=false;document.getElementById('msg').textContent="💨 It escaped!";document.getElementById('biteBar').style.display='none';document.getElementById('bobber').style.display='none';document.getElementById('castBtn').disabled=false;}
-function reel(){
-  if(!biteActive) return;clearInterval(biteTimer);biteActive=false;fishing=false;
-  document.getElementById('biteBar').style.display='none';document.getElementById('bobber').style.display='none';document.getElementById('reelBtn').disabled=true;document.getElementById('castBtn').disabled=false;
-  if(bitePos>=30&&bitePos<=70){
-    currentFish=pickFish();backpack.push(currentFish);totalCaught++;
-    if(!indexCaught.includes(currentFish.name))indexCaught.push(currentFish.name);
-    document.getElementById('fishEmoji').textContent=currentFish.emoji;document.getElementById('fishEmoji').style.display='block';
-    document.getElementById('msg').innerHTML=`🎉 Caught <b>${esc(currentFish.name)}</b> - ${currentFish.rarity} worth ${currentFish.price}!`;
-    if(currentFish.rarity==='Secret')alert("🤯 SECRET FISH!!!");if(currentFish.rarity==='Mythic')alert("🔥 MYTHIC!!!");
-  }else{document.getElementById('msg').textContent="❌ Missed! Bar at "+Math.round(bitePos)+"%. Aim green!";}
-  save();
-}
-// BOSS LOGIC
-function startBoss(){
-  bossFish=pickBoss();bossActive=true;fishing=false;
-  bossMaxHP=bossFish.hp;bossHP=bossMaxHP;
-  document.getElementById('water').classList.add('boss-mode');
-  document.getElementById('bobber').style.display='none';
-  document.getElementById('bossBar').style.display='block';document.getElementById('bossText').style.display='block';
-  document.getElementById('bossFill').style.width='100%';
-  document.getElementById('fishEmoji').textContent=bossFish.emoji;document.getElementById('fishEmoji').style.display='block';
-  document.getElementById('fishEmoji').style.fontSize='90px';
-  document.getElementById('msg').innerHTML=`👹 <b>BOSS APPEARED: ${esc(bossFish.name)}</b> - Tap it ${bossHP} times!`;
-  document.getElementById('waterText').textContent="BOSS FIGHT! Tap fast!";
-  // boss moves around
-  let move=setInterval(()=>{
-    if(!bossActive){clearInterval(move);return;}
-    let f=document.getElementById('fishEmoji');
-    f.style.left=(15+Math.random()*70)+'%';f.style.top=(40+Math.random()*90)+'px';
-  },500);
-  // boss escapes after 12 sec
-  bossTimer=setTimeout(()=>{if(bossActive) bossEscape();},12000);
-}
-function hitBoss(){
-  if(!bossActive) return;
-  bossHP--;document.getElementById('bossFill').style.width=(bossHP/bossMaxHP*100)+'%';
-  let f=document.getElementById('fishEmoji');f.style.transform='translateX(-50%) scale(1.2)';setTimeout(()=>f.style.transform='translateX(-50%) scale(1)',100);
-  document.getElementById('msg').textContent=`💥 Hit! Boss HP: ${bossHP}/${bossMaxHP}`;
-  if(bossHP<=0) killBoss();
-}
-function killBoss(){
-  clearTimeout(bossTimer);bossActive=false;castsSinceBoss=0;bossKills++;
-  let reward=bossFish.price;
-  let bossObj={name:bossFish.name,emoji:bossFish.emoji,rarity:"BOSS",price:reward};
-  backpack.push(bossObj);totalCaught++;
-  if(!indexCaught.includes(bossObj.name))indexCaught.push(bossObj.name);
-  document.getElementById('water').classList.remove('boss-mode');
-  document.getElementById('bossBar').style.display='none';document.getElementById('bossText').style.display='none';
-  document.getElementById('fishEmoji').style.fontSize='70px';document.getElementById('fishEmoji').style.left='50%';document.getElementById('fishEmoji').style.top='80px';
-  document.getElementById('msg').innerHTML=`🏆 BOSS DEFEATED! Got <b>${esc(bossFish.name)}</b> worth ${reward} coins!`;
-  document.getElementById('castBtn').disabled=false;
-  alert(`👹 BOSS KILLED! +${reward} coins fish! Sell it!`);
-  save();
-}
-function bossEscape(){
-  bossActive=false;castsSinceBoss=0;
-  document.getElementById('water').classList.remove('boss-mode');
-  document.getElementById('bossBar').style.display='none';document.getElementById('bossText').style.display='none';
-  document.getElementById('fishEmoji').style.display='none';
-  document.getElementById('msg').textContent="💨 Boss escaped... It was too fast!";
-  document.getElementById('castBtn').disabled=false;save();
-}
-document.getElementById('fishEmoji').addEventListener('click',()=>{if(bossActive) hitBoss();});
+    setTimeout(()=>{ if(biteActive){ clearInterval(biteTimer); biteActive=false; fishing=false; document.getElementById('msg').textContent="💨 Escaped! Cast again"; document.getElementById('biteBar').style.display='none'; document.getElementById('bobber').style.display='none'; document.getElementById('castBtn').disabled=false; } },4000);
+  },1500);
+});
 
-function sellAll(){if(!backpack.length)return alert("Backpack empty!");let total=backpack.reduce((s,f)=>s+f.price,0);coins+=total;backpack=[];save();alert(`💰 Sold all for ${total} coins!`);}
-function buyRod(id){let rod=RODS[id];if(ownedRods.includes(id)){rodId=id;save();alert("Equipped "+rod.name);return;}if(coins<rod.price)return alert("Not enough coins!");coins-=rod.price;ownedRods.push(id);rodId=id;save();}
-function buyMap(id){let m=MAPS[id];if(ownedMaps.includes(id)){mapId=id;document.getElementById('water').style.background=m.color;save();return;}if(coins<m.price)return alert("Not enough!");coins-=m.price;ownedMaps.push(id);mapId=id;document.getElementById('water').style.background=m.color;save();}
-function buyPet(id){if(ownedPets.includes(id))return alert("Already owned!");let p=PETS[id];if(coins<p.price)return alert("Not enough coins!");coins-=p.price;ownedPets.push(id);save();alert(`🐾 Got ${p.name}!`);}
-function toggleAuto(){
-  if(!ownedPets.length) return alert("Buy a Pet first to unlock Auto-Fisher!");
-  autoOn=!autoOn;document.getElementById('autoStatus').textContent=autoOn?'🟢 ON':'OFF';document.getElementById('autoBtn').textContent=autoOn?'Turn OFF Auto-Fisher':'Turn ON Auto-Fisher';
+document.getElementById('reelBtn').addEventListener('click', ()=>{
+  if(!biteActive) return;
+  clearInterval(biteTimer); biteActive=false; fishing=false;
+  document.getElementById('biteBar').style.display='none'; document.getElementById('bobber').style.display='none';
+  document.getElementById('reelBtn').disabled=true; document.getElementById('castBtn').disabled=false;
+  if(bitePos>=30 && bitePos<=70){
+    let f=pickFish(); backpack.push(f); totalCaught++;
+    if(!indexCaught.includes(f.name)) indexCaught.push(f.name);
+    document.getElementById('fishEmoji').textContent=f.emoji; document.getElementById('fishEmoji').style.display='block';
+    document.getElementById('msg').textContent="🎉 Caught "+f.name+" - "+f.rarity+" worth "+f.price+"!";
+    if(f.rarity==="Secret") alert("🤯 SECRET FISH!!!");
+    if(f.rarity==="Mythic") alert("🔥 MYTHIC!!!");
+  } else {
+    document.getElementById('msg').textContent="❌ Missed! Was at "+Math.round(bitePos)+"%. Aim green!";
+  }
+  save();
+});
+
+function startBoss(){
+  let avail=BOSSES.filter(b=>b.map<=mapId); bossFish=avail[Math.floor(Math.random()*avail.length)];
+  bossActive=true; fishing=false;
+  bossMax=bossFish.hp; bossHP=bossMax;
+  document.getElementById('water').classList.add('boss');
+  document.getElementById('bobber').style.display='none';
+  document.getElementById('bossBar').style.display='block'; document.getElementById('bossText').style.display='block';
+  document.getElementById('bossFill').style.width='100%';
+  document.getElementById('fishEmoji').textContent=bossFish.emoji; document.getElementById('fishEmoji').style.display='block';
+  document.getElementById('msg').textContent="👹 BOSS: "+bossFish.name+" - Tap it "+bossHP+" times!";
+  setTimeout(()=>{ if(bossActive){ bossActive=false; document.getElementById('water').classList.remove('boss'); document.getElementById('bossBar').style.display='none'; document.getElementById('bossText').style.display='none'; document.getElementById('fishEmoji').style.display='none'; document.getElementById('msg').textContent="💨 Boss escaped!"; document.getElementById('castBtn').disabled=false; } },12000);
+}
+document.getElementById('fishEmoji').addEventListener('click', ()=>{
+  if(!bossActive) return;
+  bossHP--; document.getElementById('bossFill').style.width=(bossHP/bossMax*100)+'%';
+  document.getElementById('msg').textContent="💥 Hit! Boss HP: "+bossHP+"/"+bossMax;
+  if(bossHP<=0){
+    bossActive=false; bossKills++;
+    let b={name:bossFish.name,emoji:bossFish.emoji,rarity:"BOSS",price:bossFish.price};
+    backpack.push(b); totalCaught++; if(!indexCaught.includes(b.name)) indexCaught.push(b.name);
+    document.getElementById('water').classList.remove('boss'); document.getElementById('bossBar').style.display='none'; document.getElementById('bossText').style.display='none';
+    document.getElementById('msg').textContent="🏆 BOSS KILLED! Got "+b.name+" worth "+b.price+"!";
+    document.getElementById('castBtn').disabled=false;
+    alert("👹 BOSS KILLED! +"+b.price+" coins fish!");
+    save();
+  }
+});
+
+document.getElementById('sellBtn').addEventListener('click', ()=>{
+  if(!backpack.length) return alert("Backpack empty!");
+  let total=backpack.reduce((s,f)=>s+f.price,0); coins+=total; backpack=[]; save(); alert("💰 Sold for "+total+" coins!");
+});
+document.getElementById('saveBtn').addEventListener('click', ()=>{
+  let name=document.getElementById('playerName').value.trim()||'Player';
+  let list=JSON.parse(localStorage.getItem('fish_board')||'[]');
+  list.push({name,coins,caught:totalCaught,boss:bossKills});
+  list.sort((a,b)=>b.coins-a.coins); list=list.slice(0,10);
+  localStorage.setItem('fish_board', JSON.stringify(list));
+  alert("🏆 Saved! Go to Board tab!");
+  render();
+});
+document.getElementById('autoBtn').addEventListener('click', ()=>{
+  if(!ownedPets.length) return alert("Buy a Pet first!");
+  autoOn=!autoOn;
+  document.getElementById('autoStatus').textContent=autoOn?"🟢 ON":"OFF";
+  document.getElementById('autoBtn').textContent=autoOn?"Turn OFF Auto-Fisher":"Turn ON Auto-Fisher";
   if(autoOn){
     let speed=ownedPets.includes(4)?5000:10000;
     autoTimer=setInterval(()=>{
       if(bossActive||fishing) return;
-      let f=pickFish();let autoPrice=Math.floor(f.price*0.6);
-      coins+=autoPrice;totalCaught++;
-      if(!indexCaught.includes(f.name
+      let f=pickFish(); let p=Math.floor(f.price*0.6); coins+=p; totalCaught++;
+      document.getElementById('msg').textContent="🤖 Auto caught "+f.name+" (+ "+p+")";
+      save();
+    },speed);
+  } else clearInterval(autoTimer);
+});
+
+function render(){
+  document.getElementById('coins').textContent=coins;
+  document.getElementById('rodName').textContent=RODS[rodId].name;
+  document.getElementById('mapName').textContent=MAPS[mapId].name;
+  document.getElementById('totalCaught').textContent=totalCaught;
+  document.getElementById('bossKills').textContent=bossKills;
+  document.getElementById('water').style.background=MAPS[mapId].color;
+  let bag=document.getElementById('backpack');
+  bag.innerHTML= backpack.length?'':'<p style="color:#94a3b8">No fish yet</p>';
+  backpack.forEach(f=>{ bag.innerHTML+='<div class="fishCard"><span>'+f.emoji+' <b>'+esc(f.name)+'</b> - '+f.rarity+'</span><b>'+f.price+' 🪙</b></div>'; });
+  let shop=document.getElementById('shop'); shop.innerHTML='';
+  RODS.forEach(r=>{
+    let owned=ownedRods.includes(r.id), eq=rodId===r.id;
+    let d=document.createElement('div'); d.className='fishCard'; d.innerHTML='<span><b>'+r.name+'</b><br><small>'+r.desc+'</small></span>';
+    let b=document.createElement('button'); b.textContent=eq?'✅ Equipped':owned?'Equip':'Buy '+r.price+' 🪙'; if(eq) b.disabled=true;
+    b.addEventListener('click', ()=>{ if(owned){ rodId=r.id; save(); alert("Equipped "+r.name); } else { if(coins<r.price) return alert("Not enough!"); coins-=r.price; ownedRods.push(r.id); rodId=r.id; save(); } });
+    d.appendChild(b); shop.appendChild(d);
+  });
+  let petsEl=document.getElementById('pets'); petsEl.innerHTML='';
+  PETS.forEach(p=>{
+    let owned=ownedPets.includes(p.id);
+    let d=document.createElement('div'); d.className='fishCard'; d.innerHTML='<span><b>'+p.name+'</b><br><small>'+p.desc+'</small></span>';
+    let b=document.createElement('button'); b.textContent=owned?'✅ Owned':'Buy '+p.price+' 🪙'; if(owned) b.disabled=true;
+    b.addEventListener('click', ()=>{ if(coins<p.price) return alert("Not enough!"); coins-=p.price; ownedPets.push(p.id); save(); alert("Got "+p.name); });
+    d.appendChild(b); petsEl.appendChild(d);
+  });
+  document.getElementById('myPets').innerHTML= ownedPets.length? ownedPets.map(id=>PETS.find(x=>x.id===id).name).join(' • ') : 'No pets yet';
+  let mapsEl=document.getElementById('maps'); mapsEl.innerHTML='';
+  MAPS.forEach(m=>{
+    let owned=ownedMaps.includes(m.id), eq=mapId===m.id;
+    let d=document.createElement('div'); d.className='fishCard'; d.innerHTML='<span><b>🗺️ '+m.name+'</b><br><small>'+m.desc+'</small></span>';
+    let b=document.createElement('button'); b.textContent=eq?'✅ Active':owned?'Go':'Unlock '+m.price+' 🪙'; if(eq) b.disabled=true;
+    b.addEventListener('click', ()=>{ if(owned){ mapId=m.id; save(); } else { if(coins<m.price) return alert("Not enough!"); coins-=m.price; ownedMaps.push(m.id); mapId=m.id; save(); } });
+    d.appendChild(b); mapsEl.appendChild(d);
+  });
+  let all=[...FISH, ...BOSSES.map(b=>({name:b.name,emoji:b.emoji,rarity:"BOSS",price:b.price}))];
+  document.getElementById('indexCount').textContent=indexCaught.length+'/'+all.length;
+  document.getElementById('index').innerHTML=all.map(f=>{ let c=indexCaught.includes(f.name); return '<div class="fishCard" style="opacity:'+(c?1:0.4)+'"><span>'+(c?f.emoji:'❓')+' <b>'+(c?esc(f.name):'???')+'</b> - '+f.rarity+'</span><span>'+(c?f.price+' 🪙':'???')+'</span></div>'; }).join('');
+  let board=JSON.parse(localStorage.getItem('fish_board')||'[]');
+  document.getElementById('leaderboard').innerHTML= board.length? board.map((p,i)=>'<div class="leader-row"><span><b>'+(i+1)+'. '+esc(p.name)+'</b></span><span><b>'+p.coins+' 🪙 • '+p.caught+' fish</b></span></div>').join('') : '<p>No scores yet</p>';
+}
+render();
+
+// Pet passive income
+setInterval(()=>{ let cps=0; ownedPets.forEach(id=>{ cps+=PETS.find(p=>p.id===id).cps; }); if(cps>0){ coins+=cps; document.getElementById('coins').textContent=coins; try{localStorage.setItem('fish_save', JSON.stringify({coins,rodId,mapId,ownedRods,ownedMaps,ownedPets,backpack,indexCaught,totalCaught,bossKills}));}catch(e){} } },1000);
+
+console.log("Fish game loaded - buttons should work");
+</script>
+</body>
+  </html>
