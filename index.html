@@ -1,145 +1,16 @@
-<!DOCTYPE html>
-<html>
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Calvhin Jhack C. Avendaño | Portfolio</title>
-<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
-<style>
-html{scroll-behavior:smooth}body{margin:0;font-family:Arial,sans-serif;background:#0a0f0d;color:#e2e8f0;padding-top:55px}
-nav{position:fixed;top:0;left:0;width:100%;background:rgba(10,15,13,0.95);border-bottom:2px solid #22c55e;display:flex;justify-content:center;gap:3px;padding:12px 3px;z-index:100;flex-wrap:wrap}
-nav a{color:white;text-decoration:none;font-weight:bold;font-size:12px;padding:8px 10px;border-radius:20px}
-nav a:hover{background:#22c55e;color:#052e16}
-nav a.fish{background:#38bdf8;color:#052e16}
-.header{background:linear-gradient(135deg,#052e16,#14532d,#22c55e);color:white;text-align:center;padding:40px 20px;border-bottom:3px solid #22c55e}
-.profile-pic{width:135px;height:135px;object-fit:cover;object-position:top;border-radius:50%;border:4px solid #22c55e;display:block;margin:0 auto;background:#0a0f0d;box-shadow:0 0 25px #22c55e}
-.typing{color:#facc15;font-weight:bold;font-size:17px;min-height:24px}
-.stats{display:flex;justify-content:center;gap:10px;margin-top:18px;flex-wrap:wrap}
-.stat{background:rgba(0,0,0,0.35);padding:12px 16px;border-radius:12px;text-align:center;min-width:80px}
-.stat b{font-size:20px;display:block;color:#facc15}
-.box{background:#111a17;margin:15px;padding:20px;border-radius:12px;border:1px solid #1e293b;scroll-margin-top:70px}
-h2{color:#22c55e;margin-top:0}
-.skill{display:inline-block;background:#14532d;color:#bbf7d0;padding:8px 14px;border-radius:20px;margin:5px;font-weight:bold}
-.bar-bg{background:#1e293b;border-radius:10px;height:10px;margin:6px 0 14px;overflow:hidden}
-.bar-fill{height:100%;background:linear-gradient(90deg,#22c55e,#facc15);border-radius:10px}
-.card{background:#0f1a15;border:1px solid #22c55e;padding:15px;border-radius:10px;margin-bottom:12px}
-.btn{display:inline-block;background:#22c55e;color:#052e16;padding:10px 20px;border-radius:20px;font-weight:bold;margin-top:10px;text-decoration:none;border:none;cursor:pointer}
-.game-area{background:#052e16;border:2px solid #22c55e;border-radius:12px;height:250px;position:relative;overflow:hidden;margin-top:15px}
-#player{width:65px;height:65px;object-fit:cover;object-position:top;border-radius:50%;border:3px solid #facc15;position:absolute;display:none;cursor:pointer}
-.game-stats{display:flex;justify-content:space-between;margin-top:10px;font-weight:bold;flex-wrap:wrap;gap:5px}
-input,textarea{width:100%;padding:12px;border-radius:10px;border:1px solid #22c55e;background:#0a0f0d;color:white;font-size:15px;box-sizing:border-box;margin-top:10px;font-family:Arial}
-.leader-row{display:flex;justify-content:space-between;align-items:center;background:#0f1a15;border:1px solid #1e293b;padding:10px 14px;border-radius:10px;margin-bottom:8px}
-.badge{display:inline-block;background:#facc15;color:#052e16;font-size:12px;font-weight:bold;padding:4px 10px;border-radius:20px;margin-left:5px}
-.timeline{border-left:3px solid #22c55e;margin-left:10px;padding-left:18px}
-.timeline-item{margin-bottom:20px;position:relative}
-.timeline-item::before{content:"●";color:#facc15;position:absolute;left:-27px;top:0;font-size:18px}
-.timeline-item b{color:white}.timeline-item span{color:#94a3b8;font-size:13px}
-</style>
-</head>
-<body>
-
-<nav>
-<a href="#about">About</a>
-<a href="#education">Education</a>
-<a href="#journey">Journey</a>
-<a href="#skills">Skills</a>
-<a href="#projects">Projects</a>
-<a href="#game">Game</a>
-<a href="fishing.html" class="fish">🎣 Fishing</a>
-<a href="#contact">Contact</a>
-</nav>
-
-<div class="header">
-<img src="profile.png" class="profile-pic" alt="Calvhin Jhack">
-<h1>Calvhin Jhack C. Avendaño</h1>
-<div class="typing" id="typing"></div>
-<p>BSIT 1-D • Pasig Catholic College</p>
-<div class="stats">
-<div class="stat"><b>4+</b>Projects</div>
-<div class="stat"><b>2</b>Games Made</div>
-<div class="stat"><b>100%</b>Passion</div>
-</div>
-<a class="btn" href="#game">Play My Game 🎮</a>
-<a class="btn" href="fishing.html" style="background:#38bdf8;">🎣 Play Fish Tycoon</a>
-<button class="btn" onclick="downloadResume()" style="background:#facc15;">📄 Download Resume</button>
-</div>
-
-<div class="box" id="about">
-<h2>About Me <span class="badge">OPEN TO LEARN</span></h2>
-<p>Hi! I'm Calvhin, a BSIT 1-D student at Pasig Catholic College. I started with zero knowledge, now I'm building websites, making games, and exploring robotics.</p>
-<p><b>My Goal:</b> To become a Web Developer, Game Developer, and build Robotics projects that help people.</p>
-</div>
-
-<div class="box" id="education">
-<h2>🎓 Education</h2>
-<p><b>Bachelor of Science in Information Technology</b><br>BSIT 1-D • 1st Year College<br>Pasig Catholic College - Pasig City<br><i>2026 - Present</i></p>
-<p>📚 Currently learning: HTML, CSS, JavaScript, Basic Python, Arduino, Firebase</p>
-</div>
-
-<div class="box" id="journey">
-<h2>🚀 My Journey</h2>
-<div class="timeline">
-<div class="timeline-item"><b>2026 - Started BSIT at Pasig Catholic College</b><br><span>Started my journey in IT.</span></div>
-<div class="timeline-item"><b>2026 - Built My First Website</b><br><span>Made my first portfolio with HTML & CSS.</span></div>
-<div class="timeline-item"><b>2026 - Built Catch Calvhin Game</b><br><span>Playable game with sound, levels, leaderboard.</span></div>
-<div class="timeline-item"><b>2026 - Built Fish Tycoon Game</b><br><span>Catch, Sell, Buy Rods, Pets, Boss Fish, Maps, Index!</span></div>
-<div class="timeline-item"><b>2026 - Learning Robotics & Arduino</b><br><span>Exploring sensors, motors, and robots.</span></div>
-<div class="timeline-item"><b>Future - Become a Full Developer</b><br><span>Goal: Web Developer + Game Developer + Robotics Engineer.</span></div>
-</div>
-</div>
-
-<div class="box" id="skills">
-<h2>⚡ My Skills</h2>
-<b>HTML</b><div class="bar-bg"><div class="bar-fill" style="width:85%"></div></div>
-<b>CSS</b><div class="bar-bg"><div class="bar-fill" style="width:75%"></div></div>
-<b>JavaScript</b><div class="bar-bg"><div class="bar-fill" style="width:60%"></div></div>
-<b>Firebase / Python / Arduino</b><div class="bar-bg"><div class="bar-fill" style="width:50%"></div></div>
-<div style="margin-top:10px;">
-<span class="skill">HTML</span><span class="skill">CSS</span><span class="skill">JavaScript</span><span class="skill">Firebase</span><span class="skill">Arduino</span><span class="skill">Canva</span><span class="skill">Game Logic</span>
-</div>
-</div>
-
-<div class="box" id="projects">
-<h2>💻 My Projects</h2>
-<div class="card"><b>Project 1: Personal Portfolio Website</b> <span class="badge">LIVE</span><br>My first responsive website with Nav Bar, Game, and Online Leaderboard.</div>
-<div class="card"><b>Project 2: Catch Calvhin Game</b> <span class="badge">PLAYABLE</span><br>A mini game where you tap my photo as fast as you can! With sound + levels + live leaderboard.</div>
-<div class="card"><b>Project 3: Robotics / Arduino Project</b> <span class="badge">COMING SOON</span><br>A simple robotics project using sensors and Arduino.</div>
-<div class="card" style="border:2px solid #38bdf8;background:#082f49"><b>Project 4: Fish Tycoon 🎣</b> <span class="badge" style="background:#38bdf8">NEW</span><br>
-Catch fish, sell for coins, buy better rods, buy pets, fight BOSS fish, unlock Pond / Lake / Deep Sea, complete your Fish Index!
-<br><a class="btn" href="fishing.html" style="background:#38bdf8">▶ Play Fish Tycoon Now</a></div>
-</div>
-
-<div class="box" id="game">
-<h2>🎮 My Game: Catch Calvhin!</h2>
-<p>Tap <b>my face</b> as fast as you can!</p>
-<input type="text" id="playerName" placeholder="Enter your name" value="">
-<div class="game-stats"><span>Score: <span id="score">0</span></span><span>Level: <span id="level">1</span></span><span>Time: <span id="time">20</span>s</span></div>
-<div class="game-area" id="gameArea"><img id="player" src="profile.png" alt="Tap me!"><p id="gameMsg" style="text-align:center;padding-top:100px;color:#bbf7d0;">Press START to play!</p></div>
-<button class="btn" onclick="startGame()">▶ START GAME</button>
-<button class="btn" onclick="resetGame()" style="background:#1e293b;color:white;">Reset</button>
-<h2 style="margin-top:25px;">🏆 Online Leaderboard - Top 10</h2>
-<div id="leaderboard"><p style="color:#94a3b8;">Loading...</p></div>
-<div style="text-align:center;margin-top:15px"><a class="btn" href="fishing.html" style="background:#38bdf8">🎣 Want harder game? Play Fish Tycoon - Boss + Pets →</a></div>
-</div>
-
-<div class="box" id="contact">
-<h2>📩 Contact Me</h2>
-<input type="text" id="contactName" placeholder="Your Name">
-<input type="text" id="contactEmail" placeholder="Your Email">
-<textarea id="contactMsg" rows="4" placeholder="Your Message..."></textarea>
-<button class="btn" onclick="sendMessage()">Send Message 📩</button>
-<p id="contactStatus" style="color:#22c55e;font-weight:bold;"></p>
-<hr style="border-color:#1e293b;margin:20px 0;">
-<p>Instagram: @cj24008<br>Facebook: Calvhin Jhack Avendaño<br>School: Pasig Catholic College</p>
-<a href="mailto:calvhinjhackavendano@gmail.com" style="display:inline-block;background:#22c55e;color:#052e16;padding:12px 20px;border-radius:20px;font-weight:bold;text-decoration:none;">calvhinjhackavendano@gmail.com</a>
-</div>
-
-<p style="text-align:center;color:#64748b;padding-bottom:20px;">© 2026 Calvhin Jhack C. Avendaño • BSIT 1-D • Pasig Catholic College</p>
-
+<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Calvhin Jhack C. Avendaño | Portfolio</title><script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script><style>html{scroll-behavior:smooth}body{margin:0;font-family:Arial,sans-serif;background:#0a0f0d;color:#e2e8f0;padding-top:55px}nav{position:fixed;top:0;left:0;width:100%;background:rgba(10,15,13,0.95);border-bottom:2px solid #22c55e;display:flex;justify-content:center;gap:3px;padding:12px 3px;z-index:100;flex-wrap:wrap}nav a{color:white;text-decoration:none;font-weight:bold;font-size:12px;padding:8px 10px;border-radius:20px}nav a:hover{background:#22c55e;color:#052e16}nav a.fish{background:#38bdf8;color:#052e16}.header{background:linear-gradient(135deg,#052e16,#14532d,#22c55e);color:white;text-align:center;padding:40px 20px;border-bottom:3px solid #22c55e}.profile-pic{width:135px;height:135px;object-fit:cover;object-position:top;border-radius:50%;border:4px solid #22c55e;display:block;margin:0 auto;background:#0a0f0d;box-shadow:0 0 25px #22c55e}.typing{color:#facc15;font-weight:bold;font-size:17px;min-height:24px}.stats{display:flex;justify-content:center;gap:10px;margin-top:18px;flex-wrap:wrap}.stat{background:rgba(0,0,0,0.35);padding:12px 16px;border-radius:12px;text-align:center;min-width:80px}.stat b{font-size:20px;display:block;color:#facc15}.box{background:#111a17;margin:15px;padding:20px;border-radius:12px;border:1px solid #1e293b;scroll-margin-top:70px}h2{color:#22c55e;margin-top:0}.skill{display:inline-block;background:#14532d;color:#bbf7d0;padding:8px 14px;border-radius:20px;margin:5px;font-weight:bold}.bar-bg{background:#1e293b;border-radius:10px;height:10px;margin:6px 0 14px;overflow:hidden}.bar-fill{height:100%;background:linear-gradient(90deg,#22c55e,#facc15);border-radius:10px}.card{background:#0f1a15;border:1px solid #22c55e;padding:15px;border-radius:10px;margin-bottom:12px}.btn{display:inline-block;background:#22c55e;color:#052e16;padding:10px 20px;border-radius:20px;font-weight:bold;margin-top:10px;text-decoration:none;border:none;cursor:pointer}.game-area{background:#052e16;border:2px solid #22c55e;border-radius:12px;height:250px;position:relative;overflow:hidden;margin-top:15px}#player{width:65px;height:65px;object-fit:cover;object-position:top;border-radius:50%;border:3px solid #facc15;position:absolute;display:none;cursor:pointer}.game-stats{display:flex;justify-content:space-between;margin-top:10px;font-weight:bold;flex-wrap:wrap;gap:5px}input,textarea{width:100%;padding:12px;border-radius:10px;border:1px solid #22c55e;background:#0a0f0d;color:white;font-size:15px;box-sizing:border-box;margin-top:10px;font-family:Arial}.leader-row{display:flex;justify-content:space-between;align-items:center;background:#0f1a15;border:1px solid #1e293b;padding:10px 14px;border-radius:10px;margin-bottom:8px}.badge{display:inline-block;background:#facc15;color:#052e16;font-size:12px;font-weight:bold;padding:4px 10px;border-radius:20px;margin-left:5px}.timeline{border-left:3px solid #22c55e;margin-left:10px;padding-left:18px}.timeline-item{margin-bottom:20px;position:relative}.timeline-item::before{content:"●";color:#facc15;position:absolute;left:-27px;top:0;font-size:18px}.timeline-item b{color:white}.timeline-item span{color:#94a3b8;font-size:13px}</style></head><body>
+<nav><a href="#about">About</a><a href="#education">Education</a><a href="#journey">Journey</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#game">Game</a><a href="fishing.html" class="fish">🎣 Fishing</a><a href="leaderboard.html" style="background:#facc15;color:#000">🏆 Leaderboard</a><a href="#contact">Contact</a></nav>
+<div class="header"><img src="profile.png" class="profile-pic" alt="Calvhin Jhack"><h1>Calvhin Jhack C. Avendaño</h1><div class="typing" id="typing"></div><p>BSIT 1-D • Pasig Catholic College</p><div class="stats"><div class="stat"><b>4+</b>Projects</div><div class="stat"><b>2</b>Games Made</div><div class="stat"><b>100%</b>Passion</div></div><a class="btn" href="#game">Play My Game 🎮</a><a class="btn" href="fishing.html" style="background:#38bdf8;">🎣 Play Fish Tycoon</a><a class="btn" href="leaderboard.html" style="background:#facc15;">🏆 View Leaderboard</a><button class="btn" onclick="downloadResume()" style="background:#facc15;">📄 Download Resume</button></div>
+<div class="box" id="about"><h2>About Me <span class="badge">OPEN TO LEARN</span></h2><p>Hi! I'm Calvhin, a BSIT 1-D student at Pasig Catholic College. I started with zero knowledge, now I'm building websites, making games, and exploring robotics.</p><p><b>My Goal:</b> To become a Web Developer, Game Developer, and build Robotics projects that help people.</p></div>
+<div class="box" id="education"><h2>🎓 Education</h2><p><b>Bachelor of Science in Information Technology</b><br>BSIT 1-D • 1st Year College<br>Pasig Catholic College - Pasig City<br><i>2026 - Present</i></p><p>📚 Currently learning: HTML, CSS, JavaScript, Basic Python, Arduino, Firebase</p></div>
+<div class="box" id="journey"><h2>🚀 My Journey</h2><div class="timeline"><div class="timeline-item"><b>2026 - Started BSIT at Pasig Catholic College</b><br><span>Started my journey in IT.</span></div><div class="timeline-item"><b>2026 - Built My First Website</b><br><span>Made my first portfolio with HTML & CSS.</span></div><div class="timeline-item"><b>2026 - Built Catch Calvhin Game</b><br><span>Playable game with sound, levels, leaderboard.</span></div><div class="timeline-item"><b>2026 - Built Fish Tycoon Game</b><br><span>Catch, Sell, Buy Rods, Pets, Boss Fish, Maps, Index!</span></div><div class="timeline-item"><b>2026 - Learning Robotics & Arduino</b><br><span>Exploring sensors, motors, and robots.</span></div><div class="timeline-item"><b>Future - Become a Full Developer</b><br><span>Goal: Web Developer + Game Developer + Robotics Engineer.</span></div></div></div>
+<div class="box" id="skills"><h2>⚡ My Skills</h2><b>HTML</b><div class="bar-bg"><div class="bar-fill" style="width:85%"></div></div><b>CSS</b><div class="bar-bg"><div class="bar-fill" style="width:75%"></div></div><b>JavaScript</b><div class="bar-bg"><div class="bar-fill" style="width:60%"></div></div><b>Firebase / Python / Arduino</b><div class="bar-bg"><div class="bar-fill" style="width:50%"></div></div><div style="margin-top:10px;"><span class="skill">HTML</span><span class="skill">CSS</span><span class="skill">JavaScript</span><span class="skill">Firebase</span><span class="skill">Arduino</span><span class="skill">Canva</span><span class="skill">Game Logic</span></div></div>
+<div class="box" id="projects"><h2>💻 My Projects</h2><div class="card"><b>Project 1: Personal Portfolio Website</b> <span class="badge">LIVE</span><br>My first responsive website with Nav Bar, Game, and Online Leaderboard.</div><div class="card"><b>Project 2: Catch Calvhin Game</b> <span class="badge">PLAYABLE</span><br>A mini game where you tap my photo as fast as you can! With sound + levels + live leaderboard.</div><div class="card"><b>Project 3: Robotics / Arduino Project</b> <span class="badge">COMING SOON</span><br>A simple robotics project using sensors and Arduino.</div><div class="card" style="border:2px solid #38bdf8;background:#082f49"><b>Project 4: Fish Tycoon 🎣</b> <span class="badge" style="background:#38bdf8">NEW</span><br>Catch fish, sell for coins, buy better rods, buy pets, fight BOSS fish, unlock Pond / Lake / Deep Sea, complete your Fish Index!<br><a class="btn" href="fishing.html" style="background:#38bdf8">▶ Play Fish Tycoon Now</a></div></div>
+<div class="box" id="game"><h2>🎮 My Game: Catch Calvhin!</h2><p>Tap <b>my face</b> as fast as you can!</p><input type="text" id="playerName" placeholder="Enter your name" value=""><div class="game-stats"><span>Score: <span id="score">0</span></span><span>Level: <span id="level">1</span></span><span>Time: <span id="time">20</span>s</span></div><div class="game-area" id="gameArea"><img id="player" src="profile.png" alt="Tap me!"><p id="gameMsg" style="text-align:center;padding-top:100px;color:#bbf7d0;">Press START to play!</p></div><button class="btn" onclick="startGame()">▶ START GAME</button><button class="btn" onclick="resetGame()" style="background:#1e293b;color:white;">Reset</button><h2 style="margin-top:25px;">🏆 Catch Calvhin Leaderboard - Top 10</h2><div id="leaderboard"><p style="color:#94a3b8;">Loading...</p></div><div style="text-align:center;margin-top:15px"><a class="btn" href="fishing.html" style="background:#38bdf8">🎣 Want harder game? Play Fish Tycoon →</a> <a class="btn" href="leaderboard.html" style="background:#facc15">🏆 See Both Leaderboards →</a></div></div>
+<div class="box" id="contact"><h2>📩 Contact Me</h2><input type="text" id="contactName" placeholder="Your Name"><input type="text" id="contactEmail" placeholder="Your Email"><textarea id="contactMsg" rows="4" placeholder="Your Message..."></textarea><button class="btn" onclick="sendMessage()">Send Message 📩</button><p id="contactStatus" style="color:#22c55e;font-weight:bold;"></p><hr style="border-color:#1e293b;margin:20px 0;"><p>Instagram: @cj24008<br>Facebook: Calvhin Jhack Avendaño<br>School: Pasig Catholic College</p><a href="mailto:calvhinjhackavendano@gmail.com" style="display:inline-block;background:#22c55e;color:#052e16;padding:12px 20px;border-radius:20px;font-weight:bold;text-decoration:none;">calvhinjhackavendano@gmail.com</a></div><p style="text-align:center;color:#64748b;padding-bottom:20px;">© 2026 Calvhin Jhack C. Avendaño • BSIT 1-D • Pasig Catholic College</p>
 <script>
 const firebaseConfig={apiKey:"AIzaSyCLx2dK-pUFyfZmvDE3HwNbo35nz1VOjUk",authDomain:"calvhin-leaderboard.firebaseapp.com",databaseURL:"https://calvhin-leaderboard-default-rtdb.firebaseio.com",projectId:"calvhin-leaderboard",storageBucket:"calvhin-leaderboard.firebasestorage.app",messagingSenderId:"281868186438",appId:"1:281868186438:web:381dc8912579bd83606b47"};
-let db=null; try{firebase.initializeApp(firebaseConfig);db=firebase.database();}catch(e){}
+let db=null;try{firebase.initializeApp(firebaseConfig);db=firebase.database();}catch(e){}
 let words=["Web Developer 💻","Game Developer 🎮","Robotics Enthusiast 🤖","BSIT 1-D Student 🎓"];let wi=0,ci=0,deleting=false;
 function typeEffect(){let el=document.getElementById('typing');let word=words[wi];if(!deleting){ci++;el.textContent=word.slice(0,ci)+"|";if(ci===word.length){deleting=true;setTimeout(typeEffect,1200);return;}}else{ci--;el.textContent=word.slice(0,ci)+"|";if(ci===0){deleting=false;wi=(wi+1)%words.length;}}setTimeout(typeEffect,deleting?40:90);}typeEffect();
 function downloadResume(){window.open('resume.pdf','_blank');}
@@ -149,10 +20,10 @@ function getLevel(){if(score>=10)return 3;if(score>=5)return 2;return 1;}
 function updateLevel(){level=getLevel();document.getElementById('level').textContent=level;let p=document.getElementById('player');p.style.width=level===1?'65px':level===2?'55px':'40px';p.style.height=p.style.width;clearInterval(moveTimer);let speed=level===1?800:level===2?550:350;if(playing)moveTimer=setInterval(movePlayer,speed);}
 function startGame(){if(playing)return;playing=true;score=0;timeLeft=20;level=1;document.getElementById('score').textContent=score;document.getElementById('time').textContent=timeLeft;document.getElementById('level').textContent=level;document.getElementById('gameMsg').style.display='none';document.getElementById('player').style.display='block';updateLevel();movePlayer();moveTimer=setInterval(movePlayer,800);gameTimer=setInterval(function(){timeLeft--;document.getElementById('time').textContent=timeLeft;if(timeLeft<=0)endGame();},1000);}
 function movePlayer(){let area=document.getElementById('gameArea');let p=document.getElementById('player');let size=p.clientWidth||65;p.style.left=Math.floor(Math.random()*(area.clientWidth-size-10))+'px';p.style.top=Math.floor(Math.random()*(area.clientHeight-size-10))+'px';}
-function endGame(){playing=false;clearInterval(gameTimer);clearInterval(moveTimer);document.getElementById('player').style.display='none';document.getElementById('gameMsg').style.display='block';let name=document.getElementById('playerName').value.trim()||'Player';document.getElementById('gameMsg').textContent='Time Up! '+name+' reached Level '+level+' with '+score+' pts! 😂';if(score>0&&db)db.ref('leaderboard').push({name:name,score:score,level:level,time:Date.now()});}
+// FIXED: Save to leaderboard_catch (was leaderboard before - that's why it mixed)
+function endGame(){playing=false;clearInterval(gameTimer);clearInterval(moveTimer);document.getElementById('player').style.display='none';document.getElementById('gameMsg').style.display='block';let name=document.getElementById('playerName').value.trim()||'Player';document.getElementById('gameMsg').textContent='Time Up! '+name+' reached Level '+level+' with '+score+' pts! 😂';if(score>0&&db)db.ref('leaderboard_catch').push({name:name,score:score,level:level,time:Date.now()});}
 function resetGame(){playing=false;clearInterval(gameTimer);clearInterval(moveTimer);score=0;timeLeft=20;level=1;document.getElementById('score').textContent=score;document.getElementById('time').textContent=timeLeft;document.getElementById('level').textContent=level;document.getElementById('player').style.display='none';document.getElementById('gameMsg').style.display='block';document.getElementById('gameMsg').textContent='Press START to play!';}
 document.getElementById('player').addEventListener('click',function(){if(!playing)return;score++;document.getElementById('score').textContent=score;updateLevel();movePlayer();});
-if(db){db.ref('leaderboard_catch').orderByChild('score').limitToLast(10).on('value',function(snap){let box=document.getElementById('leaderboard_catch');let data=snap.val();if(!data){box.innerHTML='<p>No scores yet.</p>';return;}let arr=Object.values(data).sort((a,b)=>b.score-a.score);let medals=['🥇','🥈','🥉','4️⃣','5️⃣','6️⃣','7️⃣','8️⃣','9️⃣','🔟'];box.innerHTML='';arr.forEach(function(p,i){box.innerHTML+='<div class="leader-row"><span><b>'+medals[i]+' '+p.name+'</b></span><span><b>'+p.score+' pts • Lv'+(p.level||1)+'</b></span></div>';});});}
-</script>
-</body>
-                                                                                                                           </html>
+// FIXED: Load from leaderboard_catch AND show in #leaderboard (was #leaderboard_catch before - didn't exist)
+if(db){db.ref('leaderboard_catch').orderByChild('score').limitToLast(10).on('value',function(snap){let box=document.getElementById('leaderboard');let data=snap.val();if(!data){box.innerHTML='<p>No scores yet.</p>';return;}let arr=Object.values(data).sort((a,b)=>b.score-a.score);let medals=['🥇','🥈','🥉','4️⃣','5️⃣','6️⃣','7️⃣','8️⃣','9️⃣','🔟'];box.innerHTML='';arr.forEach(function(p,i){box.innerHTML+='<div class="leader-row"><span><b>'+medals[i]+' '+p.name+'</b></span><span><b>'+p.score+' pts • Lv'+(p.level||1)+'</b></span></div>';});});}
+</script></body></html>
