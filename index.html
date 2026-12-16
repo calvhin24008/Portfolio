@@ -182,12 +182,7 @@ typeEffect();
 
 // Resume Download
 function downloadResume() {
-  let text = "CALVHIN JHACK C. AVENDAÑO\nBSIT 1-D Student | Web Developer | Game Developer | Robotics\n\nSchool: Pasig Catholic College - Pasig City\nEmail: calvhinjhackavendano@gmail.com\nInstagram: @cj24008\nFacebook: Calvhin Jhack Avendaño\n\nABOUT:\nBSIT 1-D student who loves building websites, creating games, and exploring robotics.\n\nSKILLS:\nHTML (85%), CSS (75%), JavaScript (60%), Firebase, Python, Arduino, Canva, Game Logic\n\nPROJECTS:\n1. Personal Portfolio Website - Responsive website with game + online leaderboard\n2. Catch Calvhin Game - Playable game with sound, levels, Firebase leaderboard\n3. Robotics / Arduino Project - Sensors and Arduino\n\nEDUCATION:\nBachelor of Science in Information Technology - BSIT 1-D\nPasig Catholic College - 2026 to Present\n\nGOAL:\nTo become a Web Developer, Game Developer, and work on Robotics projects.\n\n© 2026 Calvhin Jhack C. Avendaño";
-  let blob = new Blob([text], {type: 'text/plain'});
-  let a = document.createElement('a');
-  a.href = URL.createObjectURL(blob);
-  a.download = 'Calvhin-Avendano-Resume.txt';
-  a.click();
+  <a href="resume.pdf" download class="btn">📄 Download Resume (PDF)</a>
 }
 
 // Contact Form
